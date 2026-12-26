@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Allora — open PDF, Word, Excel, PowerPoint, code, notebooks, images, media, archives and ebooks on a dotted notebook-copy page that is gentle on the eyes. Files stay on your device.">
+<meta name="description" content="Allora — open PDF, Word, Excel, PowerPoint, code, notebooks, images, media, archives and ebooks on a dotted notebook-copy page that is gentle on the eyes. Attach multiple PDFs or images and combine them into one downloadable PDF. Files stay on your device.">
 <meta name="theme-color" content="#22304a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,18 +23,18 @@ body{margin:0;font-family:"Public Sans",system-ui,-apple-system,sans-serif;backg
 button,input,select,textarea{font:inherit}button{min-height:40px;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 :root{--grain-opacity:.16;--line-opacity:.62;--bright:1;--warm:0;--soft:.97;--dot-gap:24px;--read-size:17.5px;--read-leading:1.75;--read-word:0;--read-font:"Source Serif 4",Georgia,serif;--page-gap:30px}
-html[data-theme="notebook"]{--desk:#5b6b7d;--desk-2:#46566a;--panel:#f4f7fb;--panel-ink:#22304a;--muted:#5d6f88;--paper:#fbfdff;--ink:#1d2b45;--accent:#2f6fd0;--accent-ink:#fff;--chip:#e3ecf8;--line-color:rgba(74,130,200,.38);--margin-line:rgba(224,90,90,.55);--page-filter:brightness(1.005) contrast(.98);--ui-ink:#f2f6fc;--bar:rgba(34,48,74,.94)}
-html[data-theme="white"]{--desk:#d9dde3;--desk-2:#c3c9d2;--panel:#fff;--panel-ink:#171a1f;--muted:#626a76;--paper:#fff;--ink:#15181d;--accent:#171a1f;--accent-ink:#fff;--chip:#eef0f3;--line-color:rgba(60,80,120,.22);--margin-line:rgba(220,80,80,.4);--page-filter:none;--ui-ink:#171a1f;--bar:rgba(255,255,255,.95)}
+html[data-theme="notebook"]{--desk:#e9edf2;--desk-2:#e9edf2;--panel:#ffffff;--panel-ink:#1c2733;--muted:#66727f;--paper:#ffffff;--ink:#1c2733;--accent:#2456a6;--accent-ink:#fff;--chip:#eef2f7;--line-color:rgba(74,130,200,.30);--margin-line:rgba(224,90,90,.42);--page-filter:brightness(1.005) contrast(.99);--ui-ink:#1c2733;--bar:#ffffff}
+html[data-theme="white"]{--desk:#eceef1;--desk-2:#eceef1;--panel:#fff;--panel-ink:#171a1f;--muted:#626a76;--paper:#fff;--ink:#15181d;--accent:#171a1f;--accent-ink:#fff;--chip:#eef0f3;--line-color:rgba(60,80,120,.22);--margin-line:rgba(220,80,80,.4);--page-filter:none;--ui-ink:#171a1f;--bar:rgba(255,255,255,.95)}
 html[data-theme="black"]{--desk:#050507;--desk-2:#0b0b10;--panel:#141419;--panel-ink:#eceaf2;--muted:#9b98a8;--paper:#101014;--ink:#e9e7ef;--accent:#e8c476;--accent-ink:#171204;--chip:#22222b;--line-color:rgba(190,200,255,.16);--margin-line:rgba(255,120,120,.35);--page-filter:invert(1) hue-rotate(180deg) brightness(.94) contrast(.88);--ui-ink:#eceaf2;--bar:rgba(12,12,16,.95)}
 html[data-theme="sepia"]{--desk:#8a6f4d;--desk-2:#71593c;--panel:#f7ecd7;--panel-ink:#3d2c17;--muted:#7d6547;--paper:#f6ead0;--ink:#3a2a16;--accent:#9a5b1e;--accent-ink:#fff7ea;--chip:#eddcbc;--line-color:rgba(150,105,55,.3);--margin-line:rgba(190,80,60,.45);--page-filter:sepia(.5) brightness(.97) contrast(.93);--ui-ink:#fdf3df;--bar:rgba(61,44,23,.94)}
 html[data-theme="sage"]{--desk:#5f7263;--desk-2:#4c5f51;--panel:#eef3ea;--panel-ink:#24352a;--muted:#5f7263;--paper:#eff4ea;--ink:#223528;--accent:#3e7a52;--accent-ink:#fff;--chip:#dce8d8;--line-color:rgba(70,130,90,.3);--margin-line:rgba(205,95,80,.45);--page-filter:sepia(.32) hue-rotate(38deg) brightness(.98) contrast(.93);--ui-ink:#f0f5ee;--bar:rgba(36,53,42,.94)}
 html[data-theme="ocean"]{--desk:#081826;--desk-2:#0c2438;--panel:#0f2a40;--panel-ink:#dceefc;--muted:#8fb2cc;--paper:#0d2438;--ink:#dceefc;--accent:#5cc8e6;--accent-ink:#04222e;--chip:#173a55;--line-color:rgba(120,200,240,.18);--margin-line:rgba(255,140,140,.35);--page-filter:invert(1) hue-rotate(195deg) brightness(.92) contrast(.86) saturate(.75);--ui-ink:#dceefc;--bar:rgba(8,24,38,.95)}
 html[data-theme="dusk"]{--desk:#2a2138;--desk-2:#1e1729;--panel:#372c4c;--panel-ink:#f0e9fb;--muted:#b3a4cf;--paper:#2e2442;--ink:#f0e9fb;--accent:#c9a6f2;--accent-ink:#241233;--chip:#453763;--line-color:rgba(205,180,255,.18);--margin-line:rgba(255,150,170,.35);--page-filter:invert(1) hue-rotate(225deg) brightness(.93) contrast(.87) saturate(.8);--ui-ink:#f0e9fb;--bar:rgba(30,23,41,.95)}
 html[data-theme="rose"]{--desk:#9c6b72;--desk-2:#82555e;--panel:#fbf0f0;--panel-ink:#44262c;--muted:#8a5f66;--paper:#fdf3f2;--ink:#402329;--accent:#b44a5e;--accent-ink:#fff;--chip:#f6dedd;--line-color:rgba(190,90,110,.28);--margin-line:rgba(180,60,80,.45);--page-filter:sepia(.3) hue-rotate(-18deg) brightness(.99) contrast(.94);--ui-ink:#fff4f4;--bar:rgba(68,38,44,.94)}
-.app{display:grid;grid-template-columns:308px 1fr;height:100dvh}
-.sidebar{background:var(--panel);color:var(--panel-ink);padding:16px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;border-right:1px solid rgba(0,0,0,.12)}
-.main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(1100px 520px at 50% -8%,rgba(255,255,255,.16),transparent 60%),linear-gradient(180deg,var(--desk),var(--desk-2))}
-.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 13px;background:var(--bar);color:var(--ui-ink);backdrop-filter:blur(10px);z-index:6}
+.app{display:grid;grid-template-columns:292px 1fr;height:100dvh}
+.sidebar{background:var(--panel);color:var(--panel-ink);padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;border-right:1px solid rgba(127,140,160,.3)}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--desk)}
+.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--bar);color:var(--ui-ink);border-bottom:1px solid rgba(127,140,160,.28);z-index:6}
 html.focus .toolbar,html.focus .sidebar{display:none}html.focus .app{grid-template-columns:1fr}
 .toolbar .spacer{flex:1}.doc-title{min-width:0;max-width:34vw}.doc-title strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc-title span{display:block;font-size:11.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -53,7 +53,7 @@ html.focus .toolbar,html.focus .sidebar{display:none}html.focus .app{grid-templa
 html.reduce-motion .reader{scroll-behavior:auto}html.reduce-motion *{animation:none!important;transition:none!important}
 .pages{display:flex;flex-direction:column;align-items:center;gap:var(--page-gap)}
 .pages.double{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start}
-.page-wrap{position:relative;background:var(--paper);color:var(--ink);border-radius:4px 10px 10px 4px;overflow:hidden;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 38px rgba(0,0,0,.34),inset 4px 0 10px rgba(0,0,0,.06)}
+.page-wrap{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(20,30,45,.14),0 10px 28px rgba(20,30,45,.13)}
 .page-wrap canvas{display:block;width:100%;height:100%;filter:var(--page-filter) brightness(var(--bright)) sepia(var(--warm)) contrast(var(--soft))}
 .sheet{width:min(880px,100%);padding:48px 56px 60px 76px;font-family:var(--read-font);font-size:var(--read-size);line-height:var(--read-leading);word-spacing:var(--read-word);filter:brightness(var(--bright)) sepia(var(--warm)) contrast(var(--soft))}
 .sheet.wide-sheet{width:min(1140px,100%);font-family:"Public Sans",system-ui,sans-serif;font-size:15px;line-height:1.55;word-spacing:0}
@@ -74,27 +74,27 @@ html[data-texture="paper"] .page-wrap::after{opacity:calc(var(--grain-opacity)*.
 .doc-head p{margin:0;color:var(--muted);font-size:13.5px}
 .format-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;padding:4px 10px;border-radius:99px;background:var(--chip);color:var(--panel-ink);margin:0 6px 10px 0;text-transform:uppercase}
 .badge-edit{background:var(--accent);color:var(--accent-ink)}
-.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--accent);color:var(--accent-ink);font-weight:800;min-height:44px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--accent);color:var(--accent-ink);font-weight:700;min-height:44px;transition:filter .15s,background .15s}.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px rgba(127,140,160,.5)}
 .btn.small{padding:7px 11px;min-height:38px;font-size:13px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:none}
 .field{width:100%;min-height:44px;border-radius:11px;padding:9px 12px;border:1.5px solid rgba(127,140,160,.45);background:transparent;color:inherit}
 textarea.field{min-height:90px;resize:vertical}.note{font-size:13px;color:var(--muted);line-height:1.6}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--chip);color:var(--panel-ink);border-radius:14px;padding:16px;text-align:left;border:2px solid transparent;width:100%}
-.card:hover{border-color:var(--accent)}.card strong{display:block;font-size:15px;margin-bottom:5px}.card span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
-.card .big{font-size:24px;margin-bottom:8px}
+.card{background:var(--paper);color:var(--ink);border-radius:12px;padding:15px 16px;text-align:left;border:1px solid rgba(127,140,160,.38);width:100%;transition:border-color .18s,background .18s}
+.card:hover{border-color:var(--accent);background:var(--chip)}.card strong{display:block;font-size:15px;margin-bottom:5px}.card span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+.card .big{display:none}
 .file-row{display:flex;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(127,140,160,.3)}
 .file-row .grow{flex:1;min-width:0}.file-row strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 .file-row small{color:var(--muted);font-size:12px}.icon-btn{border:0;background:var(--chip);color:var(--panel-ink);border-radius:9px;min-width:40px;padding:6px 9px;font-weight:800}
 .ext-chip{flex:none;width:52px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.05em;padding:8px 2px;border-radius:9px;background:var(--accent);color:var(--accent-ink);text-transform:uppercase;overflow:hidden}
 .side h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:22px 0 9px}.side h2:first-child{margin-top:2px}
-.brand{font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:700;line-height:1.1}.brand small{display:block;font-family:"Public Sans",sans-serif;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.brand{font-size:21px;font-weight:750;line-height:1.15;letter-spacing:-.02em}.brand small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:3px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
 .nav button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid transparent;background:transparent;color:var(--panel-ink);border-radius:11px;padding:9px 10px;font-size:13px;font-weight:700;min-height:44px}
 .nav button:hover{background:var(--chip)}.nav button[aria-pressed="true"]{background:var(--chip);border-color:var(--accent)}
 .nav svg{width:17px;height:17px;flex:none}
-.open-big{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:800;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.18);margin-top:14px}
+.open-big{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700;min-height:50px;margin-top:18px}
 .hint{font-size:12.5px;line-height:1.55;color:var(--muted);margin:10px 2px 0}
 .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .theme-btn{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 10px;border-radius:12px;border:2px solid transparent;background:var(--chip);color:var(--panel-ink);font-size:13px;font-weight:700;min-height:48px}
@@ -110,7 +110,7 @@ textarea.field{min-height:90px;resize:vertical}.note{font-size:13px;color:var(--
 .preset-day{background:#fdf6d8;color:#5a4a12}.preset-evening{background:#f3ddba;color:#5f3d14}.preset-night{background:#141419;color:#e8c476}
 .find-row{display:flex;gap:8px}.find-row input{flex:1;min-width:0;min-height:44px;border-radius:12px;padding:0 12px;border:1.5px solid rgba(127,140,160,.45);background:transparent;color:var(--panel-ink)}
 .find-row button{border:0;border-radius:12px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font-weight:800;min-height:44px}
-.ghost-btn{width:100%;margin-top:8px;border:1.5px solid rgba(127,140,160,.45);background:transparent;color:var(--panel-ink);border-radius:12px;padding:10px;font-weight:700;min-height:46px}
+.ghost-btn{width:100%;margin-top:8px;border:1px solid rgba(127,140,160,.5);background:transparent;color:var(--panel-ink);border-radius:10px;padding:10px;font-weight:650;min-height:46px;transition:background .15s,border-color .15s}.ghost-btn:hover{background:var(--chip);border-color:var(--accent)}
 .keys{font-size:12px;color:var(--muted);line-height:1.9}.keys kbd{background:var(--chip);border-radius:5px;padding:1px 6px;font-weight:700;color:var(--panel-ink)}
 .check-row{display:flex;gap:9px;align-items:center;font-size:13.5px;font-weight:600;padding:7px 0}.check-row input{width:20px;height:20px;accent-color:var(--accent)}
 .color-row{display:flex;gap:9px;align-items:center;font-size:13.5px;font-weight:600;padding:7px 0}.color-row input[type="color"]{width:46px;height:38px;border:0;background:transparent;padding:0}
@@ -166,6 +166,78 @@ mark.hl{background:rgba(255,214,90,.75);color:inherit;border-radius:3px;padding:
 .health-row.ok .mark{background:#2e7d46;color:#fff}.health-row.warn .mark{background:#b7791f;color:#fff}
 .health-row strong{display:block;font-size:14.5px}.health-row span{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 .health-summary{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;font-size:15px;margin:6px 0 4px}
+.combine-drop{border:1.5px dashed rgba(127,140,160,.6);border-radius:14px;padding:26px 20px;text-align:center;margin:14px 0;background:transparent}
+.combine-drop.drag{border-color:var(--accent);background:rgba(127,150,190,.2)}
+.combine-drop strong{display:block;font-size:18px;margin-bottom:6px}.combine-drop p{margin:0 auto 14px;max-width:560px}
+.combine-summary{border:1px solid rgba(127,140,160,.35);border-radius:12px;padding:12px 15px;font-weight:650;margin:14px 0 4px;line-height:1.55}
+.combine-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid rgba(127,140,160,.3)}
+.combine-row .order{flex:none;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px}
+.combine-row .grow{flex:1 1 170px;min-width:0}.combine-row strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.combine-row small{color:var(--muted);font-size:12.5px;line-height:1.45;display:block}
+.combine-thumb{flex:none;width:56px;height:56px;object-fit:cover;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.combine-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:16px 0 4px}
+.combine-opts label{font-size:13px;font-weight:700;display:block}.combine-opts .field{margin-top:6px}
+.combine-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.combine-actions .btn{flex:1 1 210px}
+.combine-status{min-height:24px;margin-top:12px;font-weight:700}
+button[disabled]{opacity:.48;cursor:not-allowed}
+.options-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:12px 4px;border:0;border-top:1px solid rgba(127,140,160,.3);background:transparent;color:var(--panel-ink);font-size:14.5px;font-weight:700;min-height:48px;text-align:left}
+.options-toggle .chev{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;background:var(--chip);font-size:15px;transition:transform .3s ease}
+.options-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.expander{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s ease}
+.expander.open{grid-template-rows:1fr}
+.expander>.expander-inner{overflow:hidden;min-height:0;transition:visibility .34s}
+.expander:not(.open)>.expander-inner{visibility:hidden}
+.sub-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 13px;border:1px solid rgba(127,140,160,.4);border-radius:11px;background:transparent;color:var(--panel-ink);font-size:14.5px;font-weight:700;min-height:48px;text-align:left}
+.sub-toggle small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.sub-toggle .chev{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;background:var(--chip);font-size:15px;transition:transform .3s ease}
+.sub-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.settings-table{border:1px solid rgba(127,140,160,.35);border-radius:12px;padding:4px 13px;margin-top:10px}
+.settings-table h2{margin:16px 0 8px}
+.slider-row{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:7px 0;border-bottom:1px solid rgba(127,140,160,.22);margin:0}
+.slider-row:last-child{border-bottom:0}
+.slider-row label{display:contents}
+.slider-row label output{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
+.slider-row input[type="range"],.slider-row select{grid-column:1/-1;width:100%}
+.voice-panel .slider-row{border-bottom:0}
+.home-wrap{max-width:720px;margin:0 auto}
+.home-wrap h1{font-family:"Public Sans",system-ui,sans-serif;font-size:31px;font-weight:750;letter-spacing:-.025em;line-height:1.16;margin:6px 0 10px}
+.home-wrap .lede{font-size:16px;color:var(--muted);line-height:1.6;margin:0 0 24px}
+.home-wrap h2{font-family:"Public Sans",system-ui,sans-serif;font-size:16px;font-weight:750;margin:28px 0 8px}
+.action-row{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid rgba(127,140,160,.4);border-radius:14px;padding:17px 18px;margin:0 0 11px;min-height:72px;transition:border-color .18s,background .18s}
+.action-row:hover{border-color:var(--accent);background:var(--chip)}
+.action-row.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.action-row.primary:hover{filter:brightness(1.07);background:var(--accent)}
+.action-row .a-ico{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--accent)}
+.action-row.primary .a-ico{background:rgba(255,255,255,.18);color:inherit}
+.action-row .a-ico svg{width:21px;height:21px}
+.action-row .a-text{flex:1;min-width:0}.action-row strong{display:block;font-size:16.5px;font-weight:750}
+.action-row small{display:block;font-size:13.5px;line-height:1.45;opacity:.78;margin-top:2px}
+.action-row .a-arrow{flex:none;font-size:19px;opacity:.65}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+@media(max-width:640px){.tool-grid{grid-template-columns:1fr}.home-wrap h1{font-size:26px}}
+.voice-panel{border:1px solid rgba(127,140,160,.4);border-radius:14px;padding:14px;margin-top:10px}
+.voice-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 10px}
+.voice-modes button{border:1px solid rgba(127,140,160,.45);background:transparent;color:var(--panel-ink);border-radius:9px;padding:9px 4px;font-size:13px;font-weight:700;min-height:42px}
+.voice-modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.voice-panel label{font-size:13px;font-weight:700;display:block;margin-top:10px}
+.voice-panel .field{margin-top:6px}
+.voice-controls{display:flex;gap:8px;margin-top:13px}
+.voice-controls .btn{flex:1}
+.voice-progress{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:12px}
+.voice-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.voice-now{font-size:12.5px;color:var(--muted);line-height:1.55;margin:9px 0 0;min-height:19px}
+@keyframes docIn{from{opacity:0;transform:translateY(16px) scale(.988)}to{opacity:1;transform:none}}
+@keyframes docOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.99)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.pages{perspective:1200px}
+.page-wrap{animation:docIn .45s cubic-bezier(.22,.8,.3,1) both;transform-origin:50% 0}
+.pages .page-wrap:nth-child(2){animation-delay:.06s}.pages .page-wrap:nth-child(3){animation-delay:.12s}
+.pages .page-wrap:nth-child(4){animation-delay:.18s}.pages .page-wrap:nth-child(n+5){animation-delay:.22s}
+.pages.closing .page-wrap{animation:docOut .22s ease both}
+.sidebar.open{animation:panelIn .28s ease both}
+.tab,.tbtn,.nav button,.theme-btn,.seg button{transition:background .16s,border-color .16s,color .16s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.combine-opts{grid-template-columns:1fr}.combine-actions .btn{flex-basis:100%}.combine-thumb{width:48px;height:48px}}
 @media(min-width:861px) and (max-width:1180px){.app{grid-template-columns:262px 1fr}.sheet{padding:44px 40px 56px 66px}.doc-title{max-width:24vw}}
 @media(pointer:coarse){button{min-height:44px}.tbtn{min-width:44px;padding:9px 12px}.slider-row input[type="range"]{min-height:44px}}
 @media(max-width:860px){
@@ -184,12 +256,13 @@ html[data-texture="notebook"] .page-wrap::before,html[data-texture="notebook-gra
 </head>
 <body>
 <div class="app" id="app"></div>
-<div class="drop-overlay" id="dropOverlay" aria-hidden="true"><div class="drop-card">Drop files to open them<span>They never leave this device</span></div></div>
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true"><div class="drop-card">Drop files to open them<span>They never leave this device · PDFs &amp; images can be combined into one PDF</span></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="ruler" hidden></div>
 <button id="focusExit" type="button" hidden>Exit focus</button>
 <input type="file" id="fileInput" multiple hidden>
 <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="combineInput" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.svg,.avif" multiple hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -258,37 +331,43 @@ var NAV=[["home","Home","M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5"],["files","All File
 ["docs","Documents","M6 2h9l5 5v15H6zM9 12h8M9 16h8"],["sheets","Spreadsheets","M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"],
 ["slides","Presentations","M3 4h18v12H3zM12 16v4M8 21h8"],["code","Code Editor","m8 8-4 4 4 4M16 8l4 4-4 4"],
 ["images","Images","M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"],["media","Media Player","M6 4l14 8-14 8z"],
-["converter","Converter","M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"],["assistant","Study Assistant","M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"],
+["converter","Converter","M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"],["combine","Combine to PDF","M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"],["assistant","Study Assistant","M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"],
 ["scanner","Scanner","M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"],
 ["favorites","Favorites","m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"],
 ["recent","Recent","M12 21a9 9 0 1 1 9-9M12 7v5l3 3"],["create","Create New","M12 5v14M5 12h14"],
 ["settings","Settings","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"]];
 $("app").innerHTML=
 '<aside class="sidebar side" id="sidebar" aria-label="Allora navigation and reading settings">'+
- '<div class="brand">Allora<small>ALL FILES · ONE WORKSPACE</small></div>'+
- '<button class="open-big" id="openBtnSide" type="button">Open files</button>'+
- '<p class="hint">Pick one or many files, or drag &amp; drop anywhere. Everything is opened on this device — nothing is uploaded.</p>'+
- '<nav class="nav" id="nav" aria-label="Workspace"></nav>'+
+ '<div class="brand">Allora<small>Open, read and combine files</small></div>'+
+ '<button class="open-big" id="openBtnSide" type="button">Open a file</button>'+
+ '<button class="ghost-btn" id="combineBtnSide" type="button">Combine files into one PDF</button>'+
+ '<p class="hint">Attach multiple PDFs or images and download one PDF. Files stay on this device — nothing is uploaded.</p>'+
  '<div id="sideTools"></div>'+
+ '<button class="options-toggle" id="optionsToggle" type="button" aria-expanded="false" aria-controls="optionsPanel"><span id="optionsLabel">Show all options</span><span class="chev" aria-hidden="true">⌄</span></button>'+
+ '<div class="expander" id="optionsPanel"><div class="expander-inner">'+
+ '<nav class="nav" id="nav" aria-label="Workspace"></nav>'+
  '<h2>Find in document</h2><div class="find-row"><input type="search" id="findInput" placeholder="Word or phrase…" aria-label="Find in document"><button type="button" id="findBtn">Find</button></div>'+
  '<p class="hint" id="findNote">Searches the open document and jumps to matches.</p>'+
  '<div id="comfort"></div>'+
  '<h2>Use like an app</h2><button class="open-big" id="installBtn" type="button" hidden>Install on this device</button>'+
  '<p class="hint" id="installHint">On phone or tablet: browser menu → <strong>Add to Home screen</strong>. It opens full-screen like an app; files stay on the device.</p>'+
  '<h2>Shortcuts</h2><p class="keys"><kbd>←</kbd> <kbd>→</kbd> page · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>0</kbd> fit<br><kbd>T</kbd> theme · <kbd>O</kbd> open · <kbd>F</kbd> focus mode</p>'+
+ '</div></div>'+
 '</aside>'+
 '<div class="main"><div class="toolbar">'+
  '<button class="tbtn primary" id="openBtn" type="button"><span class="lbl">Open</span></button>'+
  '<button class="tbtn panel-toggle" id="panelToggle" type="button" aria-expanded="false"><span class="lbl">Menu</span></button>'+
- '<div class="doc-title"><strong id="docName">Allora</strong><span id="docMeta">All files, one workspace</span></div><div class="spacer"></div>'+
- '<div class="page-box"><button class="tbtn" id="prevBtn" type="button" aria-label="Previous page">‹</button>'+
+ '<button class="tbtn" id="combineBtnTop" type="button" title="Attach multiple PDFs or images and download one PDF">⧉<span class="lbl">Combine</span></button>'+
+ '<button class="tbtn" id="listenBtnTop" type="button" title="Read the open document aloud">▶<span class="lbl">Listen</span></button>'+
+ '<div class="doc-title"><strong id="docName">Allora</strong><span id="docMeta">Open, read and combine files</span></div><div class="spacer"></div>'+
+ '<div class="page-box" id="pageBox" hidden><button class="tbtn" id="prevBtn" type="button" aria-label="Previous page">‹</button>'+
  '<input id="pageInput" type="number" min="1" value="1" aria-label="Page number"><span id="pageTotal">/ 1</span>'+
  '<button class="tbtn" id="nextBtn" type="button" aria-label="Next page">›</button></div>'+
- '<div class="page-box"><button class="tbtn" id="zoomOut" type="button" aria-label="Zoom out">−</button>'+
+ '<div class="page-box" id="zoomBox" hidden><button class="tbtn" id="zoomOut" type="button" aria-label="Zoom out">−</button>'+
  '<span class="zoom-label" id="zoomLabel">100%</span><button class="tbtn" id="zoomIn" type="button" aria-label="Zoom in">+</button>'+
  '<button class="tbtn" id="fitBtn" type="button"><span class="lbl">Fit</span></button>'+
- '<button class="tbtn" id="rotateBtn" type="button" aria-label="Rotate pages">⟳</button>'+
- '<button class="tbtn" id="favBtn" type="button" aria-label="Favorite this file">☆</button>'+
+ '<button class="tbtn" id="rotateBtn" type="button" aria-label="Rotate pages" hidden>⟳</button>'+
+ '<button class="tbtn" id="favBtn" type="button" aria-label="Favorite this file" hidden>☆</button>'+
  '<button class="tbtn" id="fullBtn" type="button" aria-label="Full screen">⛶</button></div>'+
 '</div><div class="tabs" id="tabs" role="group" aria-label="Open files"></div>'+
 '<div class="progress"><i id="progressBar"></i></div>'+
@@ -301,9 +380,29 @@ NAV.forEach(function(n){
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+n[2]+'"/></svg>'+n[1];
  b.addEventListener("click",function(){showView(n[0])});navEl.appendChild(b);
 });
+function setExpander(panel,open){
+ panel.classList.toggle("open",open);
+ panel.inert=!open;
+ panel.setAttribute("aria-hidden",open?"false":"true");
+}
+function setOptionsOpen(open,save){
+ setExpander($("optionsPanel"),open);
+ $("optionsToggle").setAttribute("aria-expanded",open?"true":"false");
+ $("optionsLabel").textContent=open?"Hide options":"Show all options";
+ if(save){prefs.optionsOpen=open;savePrefs()}
+}
+$("optionsToggle").addEventListener("click",function(){
+ setOptionsOpen(!$("optionsPanel").classList.contains("open"),true)});
 function setNav(view){Array.prototype.forEach.call(navEl.children,function(b){b.setAttribute("aria-pressed",b.dataset.view===view?"true":"false")})}
 function setDocInfo(name,meta){$("docName").textContent=name;$("docMeta").textContent=meta;state.docName=name}
-function updatePageUI(){$("pageInput").value=state.current;$("pageInput").max=state.pageCount;$("pageTotal").textContent="/ "+state.pageCount;$("zoomLabel").textContent=Math.round(state.zoom*100)+"%"}
+function updateToolbar(){
+ var isPdf=state.kind==="pdf",hasFile=!!activeFile();
+ $("pageBox").hidden=!isPdf;
+ $("zoomBox").hidden=!(isPdf||hasFile);
+ $("rotateBtn").hidden=!isPdf;
+ $("favBtn").hidden=!hasFile;
+}
+function updatePageUI(){updateToolbar();$("pageInput").value=state.current;$("pageInput").max=state.pageCount;$("pageTotal").textContent="/ "+state.pageCount;$("zoomLabel").textContent=Math.round(state.zoom*100)+"%"}
 function activeFile(){return state.files.filter(function(f){return f.id===state.activeId})[0]||null}
 function renderTabs(){
  var t=$("tabs");t.innerHTML="";
@@ -319,11 +418,25 @@ function renderTabs(){
  });
  var af=activeFile();$("favBtn").textContent=af&&isFav(af.name)?"★":"☆";
 }
+function motionOK(){
+ return !root.classList.contains("reduce-motion")&&
+  !(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+var closingIds={};
 function closeFile(id){
- state.files=state.files.filter(function(f){return f.id!==id});
- if(state.activeId===id){state.activeId=null;
-  if(state.files.length)openEntry(state.files[state.files.length-1]);else showView("home");}
- renderTabs();
+ if(closingIds[id])return;
+ function finish(){
+  delete closingIds[id];
+  var wasActive=state.activeId===id;
+  state.files=state.files.filter(function(f){return f.id!==id});
+  if(wasActive){state.activeId=null;stopTts(false);
+   if(state.files.length)openEntry(state.files[state.files.length-1]);else showView("home");}
+  renderTabs();
+ }
+ if(state.activeId===id&&motionOK()&&pagesEl.children.length){
+  closingIds[id]=true;pagesEl.classList.add("closing");
+  setTimeout(finish,220);
+ }else finish();
 }
 
 /* ---------- Eye-comfort system (the original core, expanded) ---------- */
@@ -332,7 +445,9 @@ var THEMES=[{id:"notebook",name:"Notebook",paper:"#fbfdff",ink:"#2f6fd0"},{id:"w
 {id:"sage",name:"Sage green",paper:"#eff4ea",ink:"#3e7a52"},{id:"ocean",name:"Deep ocean",paper:"#0d2438",ink:"#5cc8e6"},
 {id:"dusk",name:"Dusk violet",paper:"#2e2442",ink:"#c9a6f2"},{id:"rose",name:"Soft rose",paper:"#fdf3f2",ink:"#b44a5e"}];
 $("comfort").innerHTML=
- '<h2>Eye-comfort preset</h2><div class="preset-row">'+
+ '<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="comfortPanel"><span>Eye comfort<small>Theme, texture, brightness, contrast &amp; more</small></span><span class="chev" aria-hidden="true">⌄</span></button>'+
+ '<div class="expander" id="comfortPanel"><div class="expander-inner"><div class="settings-table">'+
+ '<h2>Preset</h2><div class="preset-row">'+
  '<button type="button" class="preset-day" data-preset="day">☀ Day</button>'+
  '<button type="button" class="preset-evening" data-preset="evening">◐ Evening</button>'+
  '<button type="button" class="preset-night" data-preset="night">☾ Night</button></div>'+
@@ -345,7 +460,7 @@ $("comfort").innerHTML=
  '<button type="button" data-texture="grain">Grain only<small>breaks up harsh white glare</small></button>'+
  '<button type="button" data-texture="paper">Paper fibre<small>very subtle, book-like</small></button>'+
  '<button type="button" data-texture="none" style="grid-column:span 2">Clean<small>no texture at all</small></button></div>'+
- '<h2>Eye comfort</h2><div id="sliders"></div>'+
+ '<h2>Adjust</h2><div id="sliders"></div>'+
  '<label class="color-row"><input type="color" id="customBg" value="#fbfdff"> Custom page colour</label>'+
  '<button class="ghost-btn" id="customBgReset" type="button">Reset custom colour</button>'+
  '<h2>Reading</h2>'+
@@ -353,9 +468,33 @@ $("comfort").innerHTML=
  '<label class="check-row"><input type="checkbox" id="autoScrollChk"> Auto-scroll</label>'+
  '<label class="check-row"><input type="checkbox" id="reduceMotionChk"> Reduce animations</label>'+
  '<label class="check-row"><input type="checkbox" id="doubleChk"> Double-page layout (PDF)</label>'+
- '<div class="row" style="margin-top:8px"><button class="btn small" id="ttsBtn" type="button">▶ Read aloud</button>'+
- '<button class="btn small ghost" id="focusBtn" type="button">Focus mode</button></div>'+
- '<p class="hint">Comfort and accessibility settings — tune them until the page feels like paper under a lamp.</p>';
+ '</div></div></div>'+
+ '<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="voicePanelWrap"><span>Read aloud<small>Male, female &amp; smooth voices, speed, pitch</small></span><span class="chev" aria-hidden="true">⌄</span></button>'+
+ '<div class="expander" id="voicePanelWrap"><div class="expander-inner"><div class="voice-panel">'+
+ '<div class="voice-modes" role="group" aria-label="Voice type">'+
+ '<button type="button" data-mode="auto">Smoothest</button>'+
+ '<button type="button" data-mode="female">Female</button>'+
+ '<button type="button" data-mode="male">Male</button></div>'+
+ '<label for="voiceSelect">Voice</label><select class="field" id="voiceSelect"></select>'+
+ '<p class="hint" id="voiceNote" style="margin-top:8px"></p>'+
+ '<div class="slider-row"><label for="voiceRate">Speed <output id="voiceRateOut"></output></label>'+
+ '<input type="range" id="voiceRate" min="0.7" max="1.4" step="0.05" value="1"></div>'+
+ '<div class="slider-row"><label for="voicePitch">Pitch <output id="voicePitchOut"></output></label>'+
+ '<input type="range" id="voicePitch" min="0.8" max="1.2" step="0.05" value="1"></div>'+
+ '<div class="voice-controls"><button class="btn small" id="ttsBtn" type="button">▶ Read aloud</button>'+
+ '<button class="btn small ghost" id="ttsStop" type="button">Stop</button></div>'+
+ '<div class="voice-progress" aria-hidden="true"><i id="voiceBar"></i></div>'+
+ '<p class="voice-now" id="voiceNow" role="status"></p></div></div></div>'+
+ '<div class="row" style="margin-top:12px"><button class="btn small ghost" id="focusBtn" type="button">Focus mode</button></div>';
+Array.prototype.forEach.call(document.querySelectorAll(".sub-toggle"),function(btn){
+ var panel=$(btn.getAttribute("aria-controls"));
+ panel.inert=true;panel.setAttribute("aria-hidden","true");
+ btn.addEventListener("click",function(){
+  var open=!panel.classList.contains("open");
+  setExpander(panel,open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+ });
+});
 var themeGrid=$("themeGrid");
 THEMES.forEach(function(t){
  var b=document.createElement("button");b.type="button";b.className="theme-btn";b.dataset.theme=t.id;
@@ -423,16 +562,203 @@ $("doubleChk").addEventListener("change",function(){state.doublePage=this.checke
 function setFocus(on){root.classList.toggle("focus",on);$("focusExit").hidden=!on}
 $("focusBtn").addEventListener("click",function(){setFocus(true);toast("Focus mode — press F or Exit focus to return.")});
 $("focusExit").addEventListener("click",function(){setFocus(false)});
-$("ttsBtn").addEventListener("click",function(){
- if(!("speechSynthesis" in window)){toast("Read-aloud is not supported in this browser.");return}
- if(state.tts){speechSynthesis.cancel();state.tts=false;this.textContent="▶ Read aloud";return}
- var text=(state.text||"").trim();
- if(!text){var sh=$("sheet");text=sh?sh.textContent.trim():""}
- if(!text){toast("Open a document with text first, then read aloud.");return}
- var u=new SpeechSynthesisUtterance(text.slice(0,12000));u.rate=0.96;
- u.onend=function(){state.tts=false;$("ttsBtn").textContent="▶ Read aloud"};
- speechSynthesis.cancel();speechSynthesis.speak(u);state.tts=true;this.textContent="■ Stop reading";
+/* ---------- Read aloud: real device voices, male / female / smoothest ---------- */
+/* Voices come from speechSynthesis on this device/browser — Allora cannot
+   invent voices that are not installed, so the list is always the real one,
+   ranked so natural/neural ("smooth") voices come first. */
+var FEMALE_NAMES=["female","zira","samantha","karen","moira","fiona","veena","priya","neerja","kavya","ananya","aditi","aria","jenny","salli","joanna","ivy","kimberly","amy","emma","nicole","lucia","elena","sofia","catherine","susan","helena","paulina","yelda","sevim","joana","ines","alice","anna","katja","amelie","audrey","aurelie","sara","laura","monica","camila","vitoria","gabriela","isabela","maria","carmen","conchita","penelope","bianca","federica","elsa","astrid","ingrid","nora","siri female"];
+var MALE_NAMES=["male","david","daniel","alex","fred","rishi","arjun","prabhat","rohan","matthew","justin","joey","brian","russell","george","thomas","james","john","michael","christopher","eric","guy","davis","tony","jason","ryan","aaron","arthur","oliver","harry","charlie","liam","noah","lucas","mateo","diego","jorge","carlos","miguel","pierre","jean","hans","stefan","yuri","dmitri","ivan","kenji","hiroshi","siri male"];
+function voiceGender(v){
+ var n=(v.name||"").toLowerCase();
+ if(/\bfemale\b/.test(n))return"female";
+ if(/\bmale\b/.test(n))return"male";
+ if(FEMALE_NAMES.some(function(x){return n.indexOf(x)>=0}))return"female";
+ if(MALE_NAMES.some(function(x){return n.indexOf(x)>=0}))return"male";
+ return"";
+}
+function voiceSmoothScore(v){
+ var n=(v.name||"").toLowerCase(),score=0;
+ if(/natural|neural/.test(n))score+=50;
+ if(/enhanced|premium/.test(n))score+=42;
+ if(/siri/.test(n))score+=34;
+ if(/google/.test(n))score+=26;
+ if(/microsoft/.test(n))score+=20;
+ if(/online/.test(n))score+=14;
+ var lang=(navigator.language||"en").toLowerCase(),vl=(v.lang||"").toLowerCase().replace("_","-");
+ if(vl===lang)score+=14;else if(vl.split("-")[0]===lang.split("-")[0])score+=8;
+ if(vl.indexOf("en-in")===0&&lang.indexOf("en-in")===0)score+=6;
+ if(v.default)score+=5;
+ if(v.localService)score+=2;
+ return score;
+}
+function allVoices(){
+ if(!("speechSynthesis" in window))return[];
+ return speechSynthesis.getVoices().slice().sort(function(a,b){
+  return voiceSmoothScore(b)-voiceSmoothScore(a)||a.name.localeCompare(b.name)});
+}
+function voicesForMode(mode){
+ var voices=allVoices();
+ if(mode==="female"||mode==="male"){
+  var matched=voices.filter(function(v){return voiceGender(v)===mode});
+  if(matched.length)return{voices:matched,matched:true};
+  return{voices:voices,matched:false};
+ }
+ return{voices:voices,matched:true};
+}
+var voiceMode=prefs.voiceMode||"auto";
+function populateVoices(){
+ var sel=$("voiceSelect");if(!sel)return;
+ var result=voicesForMode(voiceMode),voices=result.voices,note=$("voiceNote");
+ Array.prototype.forEach.call(document.querySelectorAll(".voice-modes button"),function(b){
+  b.setAttribute("aria-pressed",b.dataset.mode===voiceMode?"true":"false")});
+ sel.innerHTML="";
+ if(!voices.length){
+  sel.innerHTML='<option value="">No voices found yet</option>';
+  note.textContent="Your browser has not offered any voices yet. Open a document and press Play — voices often appear a moment after the page loads. Available voices depend on your device and browser.";
+  return;
+ }
+ if(voiceMode==="auto"){
+  var best=voices[0];
+  var auto=document.createElement("option");auto.value="__auto";
+  auto.textContent="Automatic — smoothest available ("+best.name+")";
+  sel.appendChild(auto);
+ }
+ voices.forEach(function(v){
+  var o=document.createElement("option");
+  o.value=v.voiceURI||v.name;
+  var g=voiceGender(v),smooth=voiceSmoothScore(v)>=42;
+  o.textContent=v.name+(v.lang?" · "+v.lang:"")+(g?" · "+g:"")+(smooth?" · smooth":"");
+  sel.appendChild(o);
+ });
+ var saved=prefs.voiceURI;
+ if(saved&&Array.prototype.some.call(sel.options,function(o){return o.value===saved}))sel.value=saved;
+ else sel.selectedIndex=0;
+ if(voiceMode==="auto"){
+  note.textContent=voices.length+" voice"+(voices.length===1?"":"s")+" on this device, smoothest first. Pick Female or Male, or choose a specific voice. Voices depend on your device/browser — install more in your system speech settings.";
+ }else if(result.matched){
+  note.textContent=voices.length+" "+voiceMode+" voice"+(voices.length===1?"":"s")+" found on this device, smoothest first.";
+ }else{
+  note.textContent="No voice on this device is labelled "+voiceMode+", so all "+voices.length+" voices are shown — pick the one you like. Installing system voices (e.g. natural/neural voices) adds more choices here.";
+ }
+}
+function selectedVoice(){
+ var voices=allVoices();if(!voices.length)return null;
+ var sel=$("voiceSelect"),val=sel?sel.value:"";
+ if(val&&val!=="__auto"){
+  var found=voices.filter(function(v){return (v.voiceURI||v.name)===val})[0];
+  if(found)return found;
+ }
+ var result=voicesForMode(voiceMode);
+ return result.voices[0]||voices[0];
+}
+Array.prototype.forEach.call(document.querySelectorAll(".voice-modes button"),function(b){
+ b.addEventListener("click",function(){
+  voiceMode=b.dataset.mode;prefs.voiceMode=voiceMode;delete prefs.voiceURI;savePrefs();
+  populateVoices();
+  var v=selectedVoice();
+  if(v)toast("Voice: "+v.name+(voiceGender(v)?" ("+voiceGender(v)+")":""));
+ });
 });
+$("voiceSelect").addEventListener("change",function(){
+ prefs.voiceURI=this.value;savePrefs();
+ var v=selectedVoice();if(v)toast("Voice: "+v.name);
+});
+function bindVoiceSlider(id,outId,key,fmt){
+ var el=$(id),out=$(outId);
+ el.value=prefs[key]!=null?prefs[key]:el.value;
+ out.textContent=fmt(+el.value);
+ el.addEventListener("input",function(){
+  out.textContent=fmt(+el.value);prefs[key]=+el.value;savePrefs();
+ });
+}
+bindVoiceSlider("voiceRate","voiceRateOut","voiceRate",function(v){return v.toFixed(2).replace(/0$/,"")+"×"});
+bindVoiceSlider("voicePitch","voicePitchOut","voicePitch",function(v){return v.toFixed(2).replace(/0$/,"")});
+if("speechSynthesis" in window){
+ populateVoices();
+ speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",populateVoices);
+ setTimeout(populateVoices,600);setTimeout(populateVoices,2000);
+}else{
+ $("voiceNote").textContent="Read-aloud is not supported in this browser. Try Chrome, Edge, Safari or Firefox, updated.";
+ $("ttsBtn").disabled=true;$("ttsStop").disabled=true;
+}
+var tts={playing:false,paused:false,chunks:[],index:0,token:0};
+function ttsText(){
+ var text=(state.text||"").trim();
+ if(text)return text;
+ var sh=$("sheet");if(!sh)return"";
+ var clone=sh.cloneNode(true);
+ clone.querySelectorAll("button,.editor-bar,.doc-head,.combine-drop,.options-toggle").forEach(function(el){el.remove()});
+ return clone.textContent.replace(/\s+/g," ").trim();
+}
+function ttsChunks(text){
+ var clean=text.replace(/\s+/g," ").trim(),sentences=clean.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g)||[clean],out=[];
+ sentences.forEach(function(s){
+  s=s.trim();if(!s)return;
+  while(s.length>240){
+   var cut=s.lastIndexOf(", ",240);if(cut<80)cut=s.lastIndexOf(" ",240);if(cut<80)cut=240;
+   out.push(s.slice(0,cut+1).trim());s=s.slice(cut+1).trim();
+  }
+  if(s)out.push(s);
+ });
+ return out;
+}
+function ttsUI(){
+ var btn=$("ttsBtn"),top=$("listenBtnTop");
+ btn.textContent=tts.playing?(tts.paused?"▶ Resume":"❚❚ Pause"):"▶ Read aloud";
+ if(top)top.innerHTML=(tts.playing&&!tts.paused?"❚❚":"▶")+'<span class="lbl">Listen</span>';
+ var bar=$("voiceBar"),now=$("voiceNow");
+ if(tts.chunks.length&&(tts.playing||tts.index>0)){
+  bar.style.width=Math.round(tts.index/tts.chunks.length*100)+"%";
+  now.textContent="Sentence "+Math.min(tts.index+1,tts.chunks.length)+" of "+tts.chunks.length+
+   (tts.chunks[tts.index]?" — “"+tts.chunks[tts.index].slice(0,110)+(tts.chunks[tts.index].length>110?"…":"")+"”":"");
+ }else{bar.style.width="0";now.textContent=""}
+}
+function stopTts(announce){
+ if(!("speechSynthesis" in window))return;
+ tts.token++;tts.playing=false;tts.paused=false;tts.chunks=[];tts.index=0;state.tts=false;
+ speechSynthesis.cancel();ttsUI();
+ if(announce)toast("Reading stopped.");
+}
+function speakChunk(token){
+ if(token!==tts.token||!tts.playing)return;
+ if(tts.index>=tts.chunks.length){
+  tts.playing=false;tts.paused=false;state.tts=false;ttsUI();
+  $("voiceNow").textContent="Finished reading.";
+  toast("Finished reading aloud.");return;
+ }
+ ttsUI();
+ var u=new SpeechSynthesisUtterance(tts.chunks[tts.index]);
+ var v=selectedVoice();if(v){u.voice=v;u.lang=v.lang}
+ u.rate=+$("voiceRate").value||1;
+ u.pitch=+$("voicePitch").value||1;
+ u.onend=function(){if(token!==tts.token)return;tts.index++;speakChunk(token)};
+ u.onerror=function(e){
+  if(token!==tts.token)return;
+  if(e.error==="interrupted"||e.error==="canceled")return;
+  tts.index++;speakChunk(token);
+ };
+ speechSynthesis.speak(u);
+}
+function toggleTts(){
+ if(!("speechSynthesis" in window)){toast("Read-aloud is not supported in this browser.");return}
+ populateVoices();
+ if(tts.playing&&!tts.paused){speechSynthesis.pause();tts.paused=true;ttsUI();return}
+ if(tts.playing&&tts.paused){speechSynthesis.resume();tts.paused=false;ttsUI();return}
+ var text=ttsText();
+ if(!text||text.length<2){
+  toast(state.kind==="pdf"?"Still reading this PDF's text — give it a moment, then press Listen again."
+   :"Open a document with text first, then press Listen.");return;
+ }
+ speechSynthesis.cancel();
+ tts.chunks=ttsChunks(text);tts.index=0;tts.playing=true;tts.paused=false;state.tts=true;
+ var token=++tts.token;
+ var v=selectedVoice();
+ toast("Reading aloud"+(v?" with "+v.name:"")+" — pause or stop any time.");
+ speakChunk(token);
+}
+$("ttsBtn").addEventListener("click",toggleTts);
+$("ttsStop").addEventListener("click",function(){stopTts(true)});
+$("listenBtnTop").addEventListener("click",toggleTts);
 function restorePrefs(){
  setTheme(prefs.theme||"notebook");setTexture(prefs.texture||"dots-grain");
  SLIDERS.forEach(function(s){applySlider(s[0],prefs[s[0]]!=null?prefs[s[0]]:s[4],false)});
@@ -444,6 +770,7 @@ function restorePrefs(){
 
 /* ---------- Sheet + text helpers ---------- */
 function showSheet(content,name,meta,wide){
+ pagesEl.classList.remove("closing");
  state.kind="html";state.pdf=null;state.wrappers=[];state.pageCount=1;state.current=1;state.rotation=0;
  pagesEl.classList.remove("double");pagesEl.innerHTML="";
  var wrap=document.createElement("div");wrap.className="page-wrap sheet"+(wide?" wide-sheet":"");wrap.id="sheet";
@@ -454,7 +781,7 @@ function applySheetZoom(){var sh=$("sheet");if(sh&&sh.classList.contains("wide-s
 function docHead(badge,title,sub,editable){
  var head=document.createElement("div");head.className="doc-head";
  head.innerHTML='<span class="format-badge">'+esc(badge)+'</span>'+
-  (editable?'<span class="format-badge badge-edit">Editable</span>':'<span class="format-badge">Preview</span>');
+  (editable?'<span class="format-badge badge-edit">Editable</span>':'');
  var h=document.createElement("h1");h.textContent=title;var p=document.createElement("p");p.textContent=sub;
  head.appendChild(h);head.appendChild(p);return head;
 }
@@ -512,6 +839,7 @@ var CATEGORY={pdf:["pdf"],docs:["doc","doc-legacy","rtf","odt","text","markdown"
  sheets:["sheet","csv","tsv"],slides:["slides","ppt-legacy","odp"],code:["code","notebook"],
  images:["image","image-legacy"],media:["audio","video"]};
 function showView(view){
+ stopTts(false);state.kind="html";updateToolbar();
  state.view=view;setNav(view);renderTabs();clearSideTools();
  if(window.innerWidth<=860)$("sidebar").classList.remove("open");
  if(view==="home")return viewHome();
@@ -519,6 +847,7 @@ function showView(view){
  if(view==="favorites")return viewMeta("Favorites","Starred files (names remembered on this device; reopen the file to view it).",favMeta);
  if(view==="recent")return viewMeta("Recent","Recently opened on this device. Only names, sizes and dates are remembered — never contents.",recentMeta);
  if(view==="converter")return viewConverter();
+ if(view==="combine")return viewCombine();
  if(view==="assistant")return viewAssistant();
  if(view==="scanner")return viewScanner();
  if(view==="create")return viewCreate();
@@ -533,37 +862,67 @@ function cardBtn(big,title,sub,fn){
  b.innerHTML='<span class="big" aria-hidden="true">'+big+"</span><strong>"+esc(title)+"</strong><span>"+esc(sub)+"</span>";
  b.addEventListener("click",fn);return b;
 }
+function actionRow(icon,title,sub,primary,fn){
+ var b=document.createElement("button");b.type="button";
+ b.className="action-row"+(primary?" primary":"");
+ b.innerHTML='<span class="a-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg></span>'+
+  '<span class="a-text"><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span>'+
+  '<span class="a-arrow" aria-hidden="true">→</span>';
+ b.addEventListener("click",fn);return b;
+}
 function viewHome(){
  state.text="";
- var box=document.createElement("div");
- box.innerHTML='<p class="kicker">One app · Every file · One workspace</p>'+
-  '<h1>Read any file without the glare.</h1>'+
-  '<p>Open <strong>PDF, Word, Excel, PowerPoint, code, Python notebooks, images, audio, video, ZIP, EPUB</strong> and more — re-lit on the dotted notebook-copy page, like an MI tablet notebook, with grain, themes and warmth you control. Files stay on your device.</p>';
- var cards=document.createElement("div");cards.className="cards";
- cards.appendChild(cardBtn("＋","Open files","PDF · DOCX · XLSX · PPTX · code · media · ZIP · EPUB",pickFile));
- cards.appendChild(cardBtn("▦","Sample PDF","Test every theme on a 3-page sample",function(){loadPdfBytes(buildSamplePdf(),"Sample — Reading Without the Glare.pdf",null)}));
- cards.appendChild(cardBtn("▤","Sample spreadsheet","Editable grid with formulas",sampleSheet));
- cards.appendChild(cardBtn("⌘","Sample notebook","Python notebook, read only",sampleNotebook));
- cards.appendChild(cardBtn("⇄","Converter","Images, PDF pages, CSV ⇄ XLSX, text → PDF…",function(){showView("converter")}));
- cards.appendChild(cardBtn("✦","Study assistant","Summary, quiz & flashcards from your document — on-device",function(){showView("assistant")}));
- cards.appendChild(cardBtn("✎","Create new","Document, spreadsheet, slides, code, note",function(){showView("create")}));
- cards.appendChild(cardBtn("◎","Scanner","Photograph a page, save it as PDF",function(){showView("scanner")}));
- cards.appendChild(cardBtn("✓","Health check","Is everything working? Engines, storage, GitHub status",function(){showView("settings")}));
- box.appendChild(cards);
- var total=state.files.reduce(function(a,f){return a+f.size},0);
- var info=document.createElement("div");
- info.innerHTML="<h2>Workspace</h2><p class='note'>"+state.files.length+" file(s) open · "+fmtSize(total)+
-  " held in this tab's memory · "+favMeta.length+" favorite(s) · "+recentMeta.length+" recent (names only).</p>"+
-  '<div class="meter" aria-hidden="true"><i style="width:'+Math.min(100,total/1048576)+'%"></i></div>'+
-  "<p class='note'>Honest scope: this is the browser edition (GitHub Pages-ready). Accounts, cloud sync, server AI, OCR workers and sandboxed code execution need a backend phase — see <strong>Settings → Roadmap</strong>. Nothing here pretends otherwise.</p>";
- box.appendChild(info);
+ var box=document.createElement("div");box.className="home-wrap";
+ box.innerHTML="<h1>Open a file.<br>Read it comfortably.</h1>"+
+  '<p class="lede">PDFs, documents, spreadsheets, photos and more — on a calm, dotted page that is gentle on your eyes. Everything stays on this device.</p>';
+ box.appendChild(actionRow("M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15l3-3 3 3",
+  "Open a file","Choose a PDF, document, spreadsheet, photo or other file",true,pickFile));
+ box.appendChild(actionRow("M12 3 3 8l9 5 9-5zM3 13l9 5 9-5",
+  "Combine files into one PDF","Attach multiple PDFs or multiple images — download one PDF",false,
+  function(){showView("combine")}));
+ if(state.files.length){
+  var open=document.createElement("p");open.className="note";open.style.marginTop="14px";
+  open.innerHTML=state.files.length+" file"+(state.files.length===1?" is":"s are")+" open in this tab. ";
+  var link=document.createElement("button");link.type="button";link.className="btn small ghost";
+  link.textContent="See open files";
+  link.addEventListener("click",function(){showView("files")});
+  open.appendChild(link);box.appendChild(open);
+ }
  if(recentMeta.length){
-  var h=document.createElement("h2");h.textContent="Recent on this device";box.appendChild(h);
+  var h=document.createElement("h2");h.textContent="Recent";box.appendChild(h);
   recentMeta.slice(0,5).forEach(function(r){box.appendChild(metaRow(r))});
  }
- var hand=document.createElement("p");hand.className="hand";hand.textContent="your eyes will thank you — Krishna's Allora";
- box.appendChild(hand);
- showSheet(box,"Allora — Home","All files, one workspace",false);
+ /* Everything else lives behind one clear down-arrow. */
+ var toggle=document.createElement("button");toggle.type="button";toggle.className="options-toggle";
+ toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","homeOptions");
+ toggle.innerHTML='<span>Show all options</span><span class="chev" aria-hidden="true">⌄</span>';
+ var panel=document.createElement("div");panel.className="expander";panel.id="homeOptions";
+ var inner=document.createElement("div");inner.className="expander-inner";panel.appendChild(inner);
+ panel.inert=true;panel.setAttribute("aria-hidden","true");
+ toggle.addEventListener("click",function(){
+  var open=!panel.classList.contains("open");setExpander(panel,open);
+  toggle.setAttribute("aria-expanded",open?"true":"false");
+  toggle.querySelector("span").textContent=open?"Hide options":"Show all options";
+ });
+ var grid=document.createElement("div");grid.className="tool-grid";
+ [["All files","Everything open in this tab",function(){showView("files")}],
+  ["Converter","Images, PDF pages, CSV ⇄ XLSX, text → PDF",function(){showView("converter")}],
+  ["Scanner","Photograph a page, save it as a PDF",function(){showView("scanner")}],
+  ["Create new","Document, spreadsheet, slides, code, note",function(){showView("create")}],
+  ["Study assistant","Summary, quiz and flashcards from your document",function(){showView("assistant")}],
+  ["Favorites","Files you starred",function(){showView("favorites")}],
+  ["Sample PDF","Try the themes on a 3-page sample",function(){loadPdfBytes(buildSamplePdf(),"Sample — Reading Without the Glare.pdf",null)}],
+  ["Sample spreadsheet","Editable grid with formulas",sampleSheet],
+  ["Sample notebook","Python notebook, read only",sampleNotebook],
+  ["Settings & health check","Themes, privacy, and is everything working?",function(){showView("settings")}]
+ ].forEach(function(t){grid.appendChild(cardBtn("",t[0],t[1],t[2]))});
+ inner.appendChild(grid);
+ var formats=document.createElement("p");formats.className="note";formats.style.marginTop="16px";
+ formats.innerHTML="<strong>Supported:</strong> PDF · Word (DOCX, RTF, ODT) · Excel &amp; CSV · PowerPoint · code &amp; Python notebooks · images · audio &amp; video · ZIP · EPUB · comics (CBZ). "+
+  "Reading themes, grain, warmth, find and read-aloud are under <strong>Show all options</strong> in the menu.";
+ inner.appendChild(formats);
+ box.appendChild(toggle);box.appendChild(panel);
+ showSheet(box,"Allora","Open, read and combine files",true);
 }
 function metaRow(r){
  var row=document.createElement("div");row.className="file-row";
@@ -592,6 +951,13 @@ function viewLibrary(title,sub,files,category){
   '<select class="field" style="width:auto" aria-label="Sort files"><option value="name">Name</option><option value="size">Size</option><option value="kind">Type</option></select>'+
   '<button class="btn small" type="button">Open files</button>';
  tools.querySelector("button").addEventListener("click",pickFile);
+ var eligible=files.filter(function(f){return f.kind==="pdf"||f.kind==="image"});
+ if(eligible.length>=2){
+  var comb=document.createElement("button");comb.type="button";comb.className="btn small ghost";
+  comb.textContent="Add "+eligible.length+" PDFs/images to Combine → one PDF";
+  comb.addEventListener("click",function(){seedCombine(eligible.map(entryAsFile),true)});
+  tools.appendChild(comb);
+ }
  box.appendChild(tools);
  var list=document.createElement("div");box.appendChild(list);
  function draw(){
@@ -631,7 +997,10 @@ function viewConverter(){
  var box=document.createElement("div");
  box.appendChild(docHead("Converter","Universal converter","Only conversions that genuinely work in your browser are listed. Files never leave the device.",false));
  var cards=document.createElement("div");cards.className="cards";
- [["Image → PNG / JPG / WebP","Any image the browser can open",function(){convertPick("image")}],
+ [["Multiple PDFs → one PDF","Attach many PDFs, reorder them, download one combined PDF",function(){showView("combine")}],
+  ["Multiple images → one PDF","Attach many photos/images — one page each, in your order",function(){showView("combine")}],
+  ["PDFs + images → one PDF","Mix them together in any order, then download the whole PDF",function(){showView("combine")}],
+  ["Image → PNG / JPG / WebP","Any image the browser can open",function(){convertPick("image")}],
   ["Image → PDF","Photo or scan becomes a PDF page",function(){convertPick("image-pdf")}],
   ["PDF page → JPG","Current page of the open PDF, high quality",function(){pdfPageToJpg()}],
   ["PDF → text (.txt)","Extract selectable text, page by page",function(){pdfToText()}],
@@ -646,7 +1015,7 @@ function viewConverter(){
  box.appendChild(cards);
  var p=document.createElement("p");p.className="note";
  p.innerHTML="Not offered here, honestly: PDF→DOCX/XLSX/PPTX layout conversion, PPTX→PDF, HEIC/TIFF decoding and RAR/7z extraction need server conversion workers (roadmap). "+
- "For those, Allora shows a clear preview/explanation instead of a fake button. Batch tip: select several images in <strong>Open files</strong>, then convert each from its viewer.";
+ "For those, Allora shows a clear preview/explanation instead of a fake button. Batch tip: use <strong>Combine to PDF</strong> to attach several PDFs or images at once, reorder them, and download one PDF.";
  box.appendChild(p);
  showSheet(box,"Converter","Real browser conversions only",true);
 }
@@ -675,14 +1044,301 @@ function textToPdf(text,name){
  }).then(function(bytes){download(new Blob([bytes],{type:"application/pdf"}),name+".pdf")})
  .catch(function(){toast("Could not create that PDF.")});
 }
+/* ---------- Combine multiple files into one PDF ---------- */
+/* Attach many PDFs and/or images (in batches), reorder them, then download
+   one PDF: PDF pages keep their original size, each image gets its own page.
+   Everything is built locally with pdf-lib — nothing is uploaded. */
+var combineQueue=[],combineSeq=1,combineBusy=false,combineStatus="";
+var combineOpts={name:"Combined",layout:"auto",quality:"balanced",margin:true};
+function entryAsFile(entry){
+ return entry.name===entry.file.name?entry.file:new File([entry.file],entry.name,{type:entry.file.type});
+}
+function pickCombineFiles(){var el=$("combineInput");el.value="";el.click()}
+function combineKey(file){return file.name+"|"+file.size+"|"+(file.lastModified||0)}
+function addCombineFiles(fileList){
+ var files=Array.prototype.slice.call(fileList||[]),added=0,rejected=[];
+ files.forEach(function(file){
+  var kind=kindOf(file);
+  if(kind!=="pdf"&&kind!=="image"){rejected.push(file.name);return}
+  if(combineQueue.some(function(e){return e.key===combineKey(file)}))return;
+  combineQueue.push({id:combineSeq++,key:combineKey(file),file:file,name:file.name,
+   size:file.size,kind:kind,pages:null,inspecting:false,error:"",
+   url:kind==="image"?URL.createObjectURL(file):""});
+  added++;
+ });
+ if(rejected.length)toast("Only PDFs and images can be combined — skipped: "+rejected.slice(0,3).join(", ")+(rejected.length>3?"…":""));
+ if(added&&state.view!=="combine")toast(added+" file(s) attached — ready to combine into one PDF.");
+ return added;
+}
+function seedCombine(files,openView){
+ addCombineFiles(files);
+ if(openView)showView("combine");else drawCombine();
+}
+function removeCombine(id){
+ var e=combineQueue.filter(function(x){return x.id===id})[0];
+ if(e&&e.url)URL.revokeObjectURL(e.url);
+ combineQueue=combineQueue.filter(function(x){return x.id!==id});
+ combineStatus="";drawCombine();
+}
+function moveCombine(id,dir){
+ var i=combineQueue.findIndex(function(x){return x.id===id}),j=i+dir;
+ if(i<0||j<0||j>=combineQueue.length)return;
+ var tmp=combineQueue[i];combineQueue[i]=combineQueue[j];combineQueue[j]=tmp;
+ drawCombine();
+}
+function clearCombine(){
+ combineQueue.forEach(function(e){if(e.url)URL.revokeObjectURL(e.url)});
+ combineQueue=[];combineStatus="";drawCombine();
+ toast("Combine list cleared.");
+}
+function inspectCombinePdf(entry){
+ if(entry.kind!=="pdf"||entry.pages!=null||entry.error||entry.inspecting||!window.PDFLib)return;
+ entry.inspecting=true;
+ entry.file.arrayBuffer().then(function(buf){return PDFLib.PDFDocument.load(buf)})
+ .then(function(doc){entry.pages=doc.getPageCount();entry.inspecting=false;drawCombine()})
+ .catch(function(){entry.error="couldn't read — may be password-protected or damaged";entry.inspecting=false;drawCombine()});
+}
+function combineCounts(){
+ var pdfs=combineQueue.filter(function(e){return e.kind==="pdf"}),
+     imgs=combineQueue.filter(function(e){return e.kind==="image"}),
+     known=pdfs.every(function(e){return e.pages!=null}),
+     pdfPages=pdfs.reduce(function(a,e){return a+(e.pages||0)},0);
+ return{pdfs:pdfs.length,imgs:imgs.length,known:known,total:known?pdfPages+imgs.length:null,pdfPages:pdfPages};
+}
+function viewCombine(){
+ clearSideTools();state.text="";
+ var box=document.createElement("div");
+ box.appendChild(docHead("Combine to PDF","Attach multiple files → one PDF",
+  "Attach many PDFs and they combine into a single PDF. Attach many images and they become a single PDF — one page per image — ready to download. You can even mix PDFs and images, add more in batches, and reorder everything before combining.",false));
+ var drop=document.createElement("div");drop.className="combine-drop";drop.id="combineDrop";
+ drop.innerHTML="<strong>Attach PDFs and/or images</strong>"+
+  "<p class='note'>Select several files at once (Ctrl / Cmd-click, or long-press on phone), or drag &amp; drop them here. Files stay on this device.</p>";
+ var attach=document.createElement("button");attach.type="button";attach.className="btn";attach.id="combineAttach";
+ attach.textContent="Attach multiple files";
+ attach.addEventListener("click",pickCombineFiles);
+ drop.appendChild(attach);
+ ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){
+  e.preventDefault();e.stopPropagation();drop.classList.add("drag")})});
+ ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){
+  e.preventDefault();e.stopPropagation();drop.classList.remove("drag")})});
+ drop.addEventListener("drop",function(e){
+  if(e.dataTransfer&&e.dataTransfer.files.length){addCombineFiles(e.dataTransfer.files);drawCombine()}});
+ box.appendChild(drop);
+ var summary=document.createElement("div");summary.className="combine-summary";summary.id="combineSummary";
+ summary.setAttribute("role","status");box.appendChild(summary);
+ var list=document.createElement("div");list.id="combineList";box.appendChild(list);
+ var opts=document.createElement("div");opts.className="combine-opts";
+ opts.innerHTML=
+  '<label>Downloaded PDF name<input class="field" id="combineName" type="text" autocomplete="off" aria-label="Downloaded PDF name"></label>'+
+  '<label>Image page layout<select class="field" id="combineLayout">'+
+   '<option value="auto">A4 — portrait/landscape follows each image</option>'+
+   '<option value="portrait">A4 portrait (every image)</option>'+
+   '<option value="landscape">A4 landscape (every image)</option>'+
+   '<option value="letter">Letter — follows each image</option></select></label>'+
+  '<label>Image quality<select class="field" id="combineQuality">'+
+   '<option value="balanced">Balanced (recommended)</option>'+
+   '<option value="high">High quality (larger PDF)</option>'+
+   '<option value="smaller">Smaller PDF</option></select></label>'+
+  '<label class="check-row" style="align-self:end"><input type="checkbox" id="combineMargin" aria-label="White margin around images"> White margin around images</label>';
+ box.appendChild(opts);
+ var note=document.createElement("p");note.className="note";
+ note.textContent="PDF pages keep their original size and order. Each image is fitted whole onto its page (never cropped). HEIC/TIFF photos and password-protected PDFs can't be combined until converted/unlocked.";
+ box.appendChild(note);
+ var actions=document.createElement("div");actions.className="combine-actions";
+ var dl=document.createElement("button");dl.type="button";dl.className="btn";dl.id="combineDownload";
+ dl.textContent="Combine & download PDF";
+ dl.addEventListener("click",function(){runCombine("download")});
+ var open=document.createElement("button");open.type="button";open.className="btn ghost";open.id="combineOpen";
+ open.textContent="Combine & open in Allora";
+ open.addEventListener("click",function(){runCombine("open")});
+ var clear=document.createElement("button");clear.type="button";clear.className="btn ghost";clear.id="combineClear";
+ clear.textContent="Clear all";
+ clear.addEventListener("click",clearCombine);
+ actions.appendChild(dl);actions.appendChild(open);actions.appendChild(clear);
+ box.appendChild(actions);
+ var status=document.createElement("p");status.className="note combine-status";status.id="combineStatus";
+ status.setAttribute("role","status");status.setAttribute("aria-live","polite");box.appendChild(status);
+ showSheet(box,"Combine to PDF","Multiple PDFs / images → one downloadable PDF",true);
+ var nameEl=$("combineName");nameEl.value=combineOpts.name;
+ nameEl.addEventListener("input",function(){combineOpts.name=this.value});
+ var layoutEl=$("combineLayout");layoutEl.value=combineOpts.layout;
+ layoutEl.addEventListener("change",function(){combineOpts.layout=this.value});
+ var qualityEl=$("combineQuality");qualityEl.value=combineOpts.quality;
+ qualityEl.addEventListener("change",function(){combineOpts.quality=this.value});
+ var marginEl=$("combineMargin");marginEl.checked=combineOpts.margin;
+ marginEl.addEventListener("change",function(){combineOpts.margin=this.checked});
+ drawCombine();
+}
+function drawCombine(){
+ var list=$("combineList");if(!list)return;
+ var c=combineCounts(),summary=$("combineSummary");
+ if(!combineQueue.length){
+  summary.textContent="Nothing attached yet — attach two or more PDFs, two or more images, or a mix of both.";
+ }else{
+  var parts=[];
+  if(c.pdfs)parts.push(c.pdfs+" PDF"+(c.pdfs===1?"":"s")+(c.known?" ("+c.pdfPages+" page"+(c.pdfPages===1?"":"s")+")":" (counting pages…)"));
+  if(c.imgs)parts.push(c.imgs+" image"+(c.imgs===1?"":"s")+" ("+c.imgs+" page"+(c.imgs===1?"":"s")+")");
+  summary.textContent=parts.join(" + ")+(c.total!=null?"  →  one PDF of "+c.total+" page"+(c.total===1?"":"s")+".":"  →  one combined PDF.")+
+   " Order below is the page order — use ↑ ↓ to rearrange.";
+ }
+ list.innerHTML="";
+ combineQueue.forEach(function(entry,i){
+  inspectCombinePdf(entry);
+  var row=document.createElement("div");row.className="combine-row";
+  var order=document.createElement("span");order.className="order";order.textContent=i+1;row.appendChild(order);
+  if(entry.kind==="image"&&entry.url){
+   var img=document.createElement("img");img.className="combine-thumb";img.src=entry.url;img.alt="";
+   row.appendChild(img);
+  }else{
+   var chip=document.createElement("span");chip.className="ext-chip";chip.textContent="PDF";row.appendChild(chip);
+  }
+  var grow=document.createElement("div");grow.className="grow";
+  var meta=entry.kind==="pdf"
+   ?("PDF · "+fmtSize(entry.size)+(entry.pages!=null?" · "+entry.pages+" page"+(entry.pages===1?"":"s"):entry.error?" · "+entry.error:" · counting pages…"))
+   :("Image · "+fmtSize(entry.size)+" · becomes 1 page");
+  grow.innerHTML="<strong>"+esc(entry.name)+"</strong><small>"+esc(meta)+"</small>";
+  row.appendChild(grow);
+  [["↑","Move up",function(){moveCombine(entry.id,-1)},i===0],
+   ["↓","Move down",function(){moveCombine(entry.id,1)},i===combineQueue.length-1],
+   ["✕","Remove",function(){removeCombine(entry.id)},false]
+  ].forEach(function(b){
+   var btn=document.createElement("button");btn.type="button";btn.className="icon-btn";
+   btn.textContent=b[0];btn.title=b[1]+" — "+entry.name;
+   btn.setAttribute("aria-label",b[1]+" "+entry.name);
+   btn.disabled=combineBusy||b[3];
+   btn.addEventListener("click",b[2]);row.appendChild(btn);
+  });
+  list.appendChild(row);
+ });
+ ["combineDownload","combineOpen"].forEach(function(id){
+  var el=$(id);if(el)el.disabled=combineBusy||!combineQueue.length});
+ var clear=$("combineClear");if(clear)clear.disabled=combineBusy||!combineQueue.length;
+ var attach=$("combineAttach");if(attach)attach.disabled=combineBusy;
+ var status=$("combineStatus");if(status)status.textContent=combineStatus;
+}
+function combineOutputName(){
+ var n=(combineOpts.name||"").replace(/[\\/:*?"<>|]/g," ").replace(/\s+/g," ").trim();
+ if(!n)n="Combined";
+ if(!/\.pdf$/i.test(n))n+=".pdf";
+ return n;
+}
+function setCombineStatus(msg){
+ combineStatus=msg;var el=$("combineStatus");if(el)el.textContent=msg;
+}
+function decodeImageToJpeg(file,maxDim,quality){
+ function draw(source,w,h,cleanup){
+  return new Promise(function(resolve,reject){
+   if(!w||!h){cleanup();reject(new Error("no size"));return}
+   var scale=Math.min(1,maxDim/Math.max(w,h));
+   var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+   var canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;
+   var ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);
+   try{ctx.drawImage(source,0,0,cw,ch)}catch(e){cleanup();reject(e);return}
+   cleanup();
+   canvas.toBlob(function(blob){
+    if(!blob){reject(new Error("could not encode"));return}
+    blob.arrayBuffer().then(function(bytes){resolve({bytes:new Uint8Array(bytes),width:cw,height:ch})},reject);
+   },"image/jpeg",quality);
+  });
+ }
+ function viaImg(){
+  return new Promise(function(resolve,reject){
+   var url=URL.createObjectURL(file),img=new Image();
+   img.onload=function(){draw(img,img.naturalWidth,img.naturalHeight,function(){URL.revokeObjectURL(url)}).then(resolve,reject)};
+   img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("could not decode"))};
+   img.src=url;
+  });
+ }
+ if(window.createImageBitmap){
+  return createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+   return draw(bmp,bmp.width,bmp.height,function(){if(bmp.close)bmp.close()});
+  }).catch(function(){return viaImg()});
+ }
+ return viaImg();
+}
+function buildCombinedPdf(){
+ if(!window.PDFLib)return Promise.reject(new Error("PDF engine still loading — check your connection and try again."));
+ if(!combineQueue.length)return Promise.reject(new Error("Attach at least one PDF or image first."));
+ var quality={high:{max:3200,q:0.92},balanced:{max:2200,q:0.86},smaller:{max:1400,q:0.78}}[combineOpts.quality]||{max:2200,q:0.86};
+ var queue=combineQueue.slice();
+ return PDFLib.PDFDocument.create().then(function(doc){
+  doc.setTitle(combineOutputName().replace(/\.pdf$/i,""));
+  doc.setCreator("Allora");doc.setProducer("Allora");
+  var chain=Promise.resolve();
+  queue.forEach(function(entry,i){
+   chain=chain.then(function(){
+    setCombineStatus("Combining "+(i+1)+" of "+queue.length+": "+entry.name+"…");
+    if(entry.kind==="pdf"){
+     return entry.file.arrayBuffer()
+      .then(function(buf){return PDFLib.PDFDocument.load(buf)})
+      .then(function(src){return doc.copyPages(src,src.getPageIndices())})
+      .then(function(pages){pages.forEach(function(p){doc.addPage(p)})})
+      .catch(function(){throw new Error(entry.name+" couldn't be combined — it may be password-protected or damaged. Remove it and try again.")});
+    }
+    return decodeImageToJpeg(entry.file,quality.max,quality.q)
+     .then(function(im){return doc.embedJpg(im.bytes).then(function(jpg){
+      var pw=595.28,ph=841.89; /* A4 */
+      if(combineOpts.layout==="letter"){pw=612;ph=792}
+      var landscape=combineOpts.layout==="landscape"||
+       ((combineOpts.layout==="auto"||combineOpts.layout==="letter")&&im.width>im.height);
+      if(landscape){var t=pw;pw=ph;ph=t}
+      var margin=combineOpts.margin?36:0;
+      var scale=Math.min((pw-margin*2)/jpg.width,(ph-margin*2)/jpg.height);
+      var w=jpg.width*scale,h=jpg.height*scale;
+      var page=doc.addPage([pw,ph]);
+      page.drawImage(jpg,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+     })})
+     .catch(function(){throw new Error(entry.name+" couldn't be read as an image (HEIC/TIFF often can't). Convert it to JPG/PNG, remove it, and try again.")});
+   });
+  });
+  return chain.then(function(){
+   setCombineStatus("Finishing your PDF…");
+   return doc.save().then(function(bytes){
+    return{blob:new Blob([bytes],{type:"application/pdf"}),pages:doc.getPageCount()};
+   });
+  });
+ });
+}
+function runCombine(action){
+ if(combineBusy||!combineQueue.length)return;
+ combineBusy=true;drawCombine();
+ setCombineStatus("Starting…");
+ buildCombinedPdf().then(function(result){
+  var name=combineOutputName();
+  combineBusy=false;
+  setCombineStatus("Done — "+result.pages+" page"+(result.pages===1?"":"s")+", "+fmtSize(result.blob.size)+". "+
+   (action==="open"?"Opening it in Allora…":"Your combined PDF is downloading. You can reorder and combine again, or attach more files."));
+  drawCombine();
+  if(action==="open"){
+   openEntry(addOne(new File([result.blob],name,{type:"application/pdf"})));
+   toast("Combined PDF opened — "+result.pages+" pages.");
+  }else{
+   download(result.blob,name);
+  }
+ }).catch(function(err){
+  combineBusy=false;drawCombine();
+  setCombineStatus(err&&err.message?err.message:"Combining failed — try removing a file and combining again.");
+  toast("Combining failed — see the message under the list.");
+ });
+}
+$("combineInput").addEventListener("change",function(){
+ addCombineFiles(this.files);drawCombine();
+});
+$("combineBtnSide").addEventListener("click",function(){showView("combine")});
+$("combineBtnTop").addEventListener("click",function(){showView("combine")});
+
 function viewScanner(){
  var box=document.createElement("div");
  box.appendChild(docHead("Scanner","Scan with your camera","Photograph a page or document, then save it as an image or PDF. On desktop this opens the file picker.",false));
  var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="📷 Take / choose a photo";
  b.addEventListener("click",function(){$("cameraInput").value="";$("cameraInput").click()});
  box.appendChild(b);
+ var many=document.createElement("button");many.type="button";many.className="btn ghost";many.style.marginLeft="8px";
+ many.textContent="Attach multiple photos → one PDF";
+ many.addEventListener("click",function(){showView("combine")});
+ box.appendChild(many);
  var p=document.createElement("p");p.className="note";
- p.textContent="Tip: fill the frame, avoid shadows, then use “Save as PDF” in the image viewer. Text recognition (OCR) needs a server worker and is on the roadmap — scans are saved as pictures for now.";
+ p.textContent="Tip: fill the frame, avoid shadows, then use “Save as PDF” in the image viewer — or attach several photos at once and combine them into one PDF. Text recognition (OCR) needs a server worker and is on the roadmap — scans are saved as pictures for now.";
  box.appendChild(p);
  showSheet(box,"Scanner","Camera → image / PDF",false);
 }
@@ -715,7 +1371,7 @@ function runHealthChecks(){
  engine(!!window.mammoth,"Word (.docx) engine","Mammoth loaded — DOCX opens as an editable document.");
  engine(!!window.XLSX,"Spreadsheet engine","SheetJS loaded — XLS/XLSX/ODS/CSV open in the editable grid.");
  engine(!!window.JSZip,"Archive engine","JSZip loaded — ZIP, CBZ, EPUB, ODT and PPTX packages can be opened.");
- engine(!!window.PDFLib,"PDF tools engine","pdf-lib loaded — merge, split, watermark, rotate-save and text→PDF are ready.");
+ engine(!!window.PDFLib,"PDF tools engine","pdf-lib loaded — combine multiple PDFs/images into one PDF, merge, split, watermark, rotate-save and text→PDF are ready.");
  engine(!!window.PptxGenJS,"Presentation export engine","PptxGenJS loaded — new slides can be downloaded as PPTX.");
  var fileOk=false;try{fileOk=!!(window.File&&window.Blob&&window.URL&&URL.createObjectURL&&File.prototype.arrayBuffer)}catch(e){}
  add(fileOk?"ok":"warn","Opening & downloading files",fileOk?"File picker, drag & drop and downloads are supported by this browser.":"This browser lacks modern file APIs — try Chrome, Edge, Safari or Firefox, updated.");
@@ -784,8 +1440,8 @@ function viewSettings(){
  "<h2>Works now (Phase 1 — browser)</h2><ul>"+
  "<li><strong>View:</strong> PDF (thumbnails, search, zoom, rotate, double-page), DOCX, RTF, ODT text, XLS/XLSX/ODS/CSV/TSV, PPTX/PPSX slide text &amp; notes, code (16+ languages), Jupyter notebooks read-only, images, audio, video, ZIP listing/extraction, CBZ comics, EPUB chapters.</li>"+
  "<li><strong>Edit:</strong> documents (rich text), spreadsheets (cells + SUM/AVERAGE/COUNT/MIN/MAX/IF formulas, sort, filter, chart), code/text, new presentations.</li>"+
- "<li><strong>PDF tools:</strong> merge, extract/split pages, delete pages, rotate &amp; save, watermark, page→JPG, text extraction, sticky notes.</li>"+
- "<li><strong>Convert:</strong> image formats, image→PDF, DOCX→TXT/HTML, CSV⇄XLSX, Markdown→HTML, text→PDF, JSON formatting.</li>"+
+ "<li><strong>PDF tools:</strong> attach multiple PDFs/images and combine them into one downloadable PDF (reorder first), merge, extract/split pages, delete pages, rotate &amp; save, watermark, page→JPG, text extraction, sticky notes.</li>"+
+ "<li><strong>Convert:</strong> multiple images→one PDF, multiple PDFs→one PDF, image formats, image→PDF, DOCX→TXT/HTML, CSV⇄XLSX, Markdown→HTML, text→PDF, JSON formatting.</li>"+
  "<li><strong>Eye comfort:</strong> MI dot-grid copy page, grain, 8 themes, brightness/warmth/contrast, font, spacing, ruler, focus, auto-scroll, read-aloud, progress.</li>"+
  "<li><strong>Study assistant:</strong> on-device extractive summary, outline, keywords, dates, quiz &amp; flashcards from the actual document text.</li></ul>"+
  "<h2>Needs a backend (later phases)</h2><ul>"+
@@ -929,7 +1585,7 @@ function loadPdfBytes(data,name,sizeLabel){
  pdfjsLib.getDocument({data:data}).promise.then(function(pdf){
   state.kind="pdf";state.pdf=pdf;state.pageCount=pdf.numPages;state.current=1;
   state.renderedAt={};state.rendering={};state.findHits=[];state.findIndex=-1;state.lastQuery="";state.text="";
-  pagesEl.innerHTML="";pagesEl.classList.toggle("double",state.doublePage);state.wrappers=[];
+  pagesEl.innerHTML="";pagesEl.classList.remove("closing");pagesEl.classList.toggle("double",state.doublePage);state.wrappers=[];
   if(pageObserver)pageObserver.disconnect();
   pageObserver=new IntersectionObserver(function(entries){
    entries.forEach(function(en){if(en.isIntersecting)renderPage(+en.target.dataset.page)});
@@ -1021,7 +1677,8 @@ function pdfToolsBar(name){
      if(state.wrappers[state.current])drawNotes(state.wrappers[state.current],state.current);
      toast("Note saved on this device.")});
   }],
-  ["Merge with another PDF…",function(){mergeMode=true;pickFile()}],
+  ["Attach more PDFs/images → one PDF…",function(){var af=activeFile();if(af)seedCombine([entryAsFile(af)],true);else showView("combine")}],
+  ["Merge with more PDFs… (select several)",function(){mergeMode=true;pickFile()}],
   ["Extract pages… (e.g. 1-3,5)",function(){showInlinePrompt("Extract / split pages","Pages, e.g. 1-3,5",function(v){if(v)pdfExtract(v)})}],
   ["Delete pages… (e.g. 2,4)",function(){showInlinePrompt("Delete pages","Pages to remove, e.g. 2,4",function(v){if(v)pdfDelete(v)})}],
   ["Reorder pages… (e.g. 3,1,2)",function(){showInlinePrompt("Reorder pages","New order, e.g. 3,1,2 (missing pages are appended)",function(v){if(v)pdfReorder(v)})}],
@@ -1073,16 +1730,21 @@ function savePdfDoc(doc,suffix){
   var af=activeFile();download(new Blob([bytes],{type:"application/pdf"}),baseName(af?af.name:"document")+suffix+".pdf")});
 }
 var mergeMode=false;
-function pdfMerge(otherFile){
+function pdfMerge(otherFiles){
  var af=activeFile();if(!af||!window.PDFLib)return;
- Promise.all([af.file.arrayBuffer(),otherFile.arrayBuffer()]).then(function(bufs){
-  return PDFLib.PDFDocument.load(bufs[0]).then(function(doc){
-   return PDFLib.PDFDocument.load(bufs[1]).then(function(other){
-    return doc.copyPages(other,other.getPageIndices()).then(function(pages){
-     pages.forEach(function(p){doc.addPage(p)});return savePdfDoc(doc,"-merged")});
-   });
+ var others=Array.isArray(otherFiles)?otherFiles:[otherFiles];
+ af.file.arrayBuffer().then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+  var chain=Promise.resolve();
+  others.forEach(function(otherFile){
+   chain=chain.then(function(){return otherFile.arrayBuffer()})
+    .then(function(buf){return PDFLib.PDFDocument.load(buf)})
+    .then(function(other){return doc.copyPages(other,other.getPageIndices())})
+    .then(function(pages){pages.forEach(function(p){doc.addPage(p)})})
+    .catch(function(){throw new Error(otherFile.name)});
   });
- }).then(function(){toast("Merged PDF downloaded.")}).catch(function(){toast("Merge failed — one file may be protected.")});
+  return chain.then(function(){return savePdfDoc(doc,"-merged")});
+ }).then(function(){toast("Merged PDF downloaded — "+(others.length+1)+" PDFs combined into one.")})
+ .catch(function(e){toast("Merge failed"+(e&&e.message?" at "+e.message:"")+" — that file may be password-protected or damaged.")});
 }
 function pdfExtract(spec){
  pdfLibDoc().then(function(doc){
@@ -1700,6 +2362,7 @@ function showImage(file){
   ["Download JPG",function(){convert("image/jpeg","jpg")}],
   ["Download WebP",function(){convert("image/webp","webp")}],
   ["Save as PDF",function(){imageToPdf(img,file.name)}],
+  ["Attach more images → one PDF",function(){seedCombine([file],true)}],
   ["Download original",function(){download(file,file.name)}]
  ].forEach(function(pair){var b=document.createElement("button");b.type="button";b.className="btn small";
   b.textContent=pair[0];b.addEventListener("click",pair[1]);row.appendChild(b)});
@@ -1884,14 +2547,22 @@ function addFiles(fileList,openFirst){
   return;
  }
  if(mergeMode){mergeMode=false;
-  if(kindOf(files[0])==="pdf")pdfMerge(files[0]);else toast("Pick a PDF to merge.");
+  var pdfs=files.filter(function(f){return kindOf(f)==="pdf"});
+  if(pdfs.length)pdfMerge(pdfs);else toast("Pick one or more PDFs to merge.");
+  if(pdfs.length<files.length)toast("Only PDFs were merged — other files were skipped.");
   return}
+ if(convertMode&&(convertMode==="image"||convertMode==="image-pdf")&&files.length>1){
+  convertMode=null;seedCombine(files,true);
+  toast(files.length+" files attached — reorder them, then combine & download one PDF.");return}
  if(convertMode&&files.length===1){if(runConversion(files[0]))return}
  var entries=files.map(addOne);
- toast(files.length===1?"Opening "+files[0].name+"…":files.length+" files added to your workspace.");
+ var combinable=files.length>1&&files.every(function(f){var k=kindOf(f);return k==="pdf"||k==="image"});
+ toast(files.length===1?"Opening "+files[0].name+"…"
+  :files.length+" files added to your workspace."+(combinable?" Tip: “Combine to PDF” in the menu makes them one downloadable PDF.":""));
  if(openFirst!==false)openEntry(entries[0]);
 }
 function openEntry(entry){
+ stopTts(false);pagesEl.classList.remove("closing");
  state.activeId=entry.id;state.view="viewer";setNav("");renderTabs();
  if(window.innerWidth<=860)$("sidebar").classList.remove("open");
  var file=entry.file,kind=entry.kind;
@@ -2065,6 +2736,7 @@ window.addEventListener("appinstalled",function(){$("installBtn").hidden=true});
 if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)
  $("installHint").textContent="You are using the installed app version — full-screen, like a notebook.";
 restorePrefs();
+setOptionsOpen(!!prefs.optionsOpen,false);
 showView("home");
 updatePageUI();
 </script>
