@@ -494,8 +494,8 @@ html[data-theme="black"] .moon-btn{background:var(--chip);color:var(--panel-ink)
 .ft-chip svg{width:16px;height:16px}
 .ft-pdf{background:#d43a2f}.ft-doc{background:#2b6cb0}.ft-sheet{background:#2e7d46}
 .ft-slides{background:#d96c1e}.ft-code{background:#6d4fc2}.ft-image{background:#0e8a7b}
-.ft-media{background:#c2437e}.ft-audio{background:#7a4fb5}.ft-zip{background:#8a8f98}
-.ft-book{background:#8a5a2b}.ft-text{background:#5b6b7c}.ft-file{background:#8a8f98}
+.ft-media{background:#e11d48}.ft-audio{background:#ec4899}.ft-zip{background:#b45309}
+.ft-book{background:#b45309}.ft-text{background:#3b82f6}.ft-file{background:#7c3aed}
 .ext-chip{width:auto;min-width:46px;padding:7px 8px;border-radius:7px;background:var(--chip);color:var(--panel-ink)}
 .file-row{padding:9px 10px;border-bottom:1px solid var(--hairline);border-radius:0}
 .file-row:hover{background:var(--hover)}
@@ -670,9 +670,10 @@ input[type="range"]{accent-color:var(--accent)}
    Word blue W, Excel green X on a grid, PowerPoint orange P, PDF red,
    picture = mountain/sun, video = play, audio = note, code = </>,
    notebook orange/blue, ZIP = zipper, text = lined page. Own drawings. */
-.pic-ico{flex:none;width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;
- color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 1px 3px rgba(10,15,25,.28);vertical-align:-6px}
-.pic-ico svg{width:17px;height:17px;display:block}
+.pic-ico{flex:none;width:27px;height:27px;border-radius:8px;display:inline-grid;place-items:center;
+ color:#fff;background-image:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%,rgba(0,0,0,.14));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.30),inset 0 -2px 4px rgba(0,0,0,.16),0 1px 4px rgba(10,15,25,.32);vertical-align:-7px}
+.pic-ico svg{width:19px;height:19px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .pic-ico.lg{width:38px;height:38px;border-radius:10px}.pic-ico.lg svg{width:26px;height:26px}
 .file-ico{flex:none;width:33px;height:39px;display:inline-block;vertical-align:middle;
  filter:drop-shadow(0 1px 2px rgba(10,15,25,.30))}
@@ -680,22 +681,23 @@ input[type="range"]{accent-color:var(--accent)}
 .file-ico.tab-ico{width:17px;height:20px}
 .file-ico.badge-ico{width:16px;height:19px}
 .file-ico.lg{width:46px;height:54px}
-.rail button .pic-ico{width:28px;height:28px;border-radius:8px}
-.rail button .pic-ico svg{width:20px;height:20px}
+.rail button .pic-ico{width:31px;height:31px;border-radius:9px}
+.rail button .pic-ico svg{width:22px;height:22px}
 .rail button[aria-pressed="true"] .pic-ico{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
-.nav button .pic-ico,.side-link .pic-ico,.ghost-btn .pic-ico{width:25px;height:25px}
+.nav button .pic-ico,.side-link .pic-ico,.ghost-btn .pic-ico{width:28px;height:28px;border-radius:8px}
+.nav button .pic-ico svg,.side-link .pic-ico svg,.ghost-btn .pic-ico svg{width:20px;height:20px}
 .nav button[aria-pressed="true"] .pic-ico,.side-link[aria-pressed="true"] .pic-ico,
 .ghost-btn[aria-pressed="true"] .pic-ico{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--accent)}
-.new-btn .pic-ico,.open-big .pic-ico{width:24px;height:24px}
-.tbtn .pic-ico{width:21px;height:21px;border-radius:6px;vertical-align:-5px}
-.tbtn .pic-ico svg{width:15px;height:15px}
+.new-btn .pic-ico,.open-big .pic-ico{width:26px;height:26px}
+.tbtn .pic-ico{width:24px;height:24px;border-radius:7px;vertical-align:-6px}
+.tbtn .pic-ico svg{width:17px;height:17px}
 .tbtn.primary .pic-ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn .pic-ico{width:22px;height:22px;border-radius:6px;vertical-align:-6px}
-.btn .pic-ico svg{width:16px;height:16px}
+.btn .pic-ico{width:24px;height:24px;border-radius:7px;vertical-align:-6px}
+.btn .pic-ico svg{width:17px;height:17px}
 .btn .file-ico{width:19px;height:22px}
 .icon-btn{display:inline-flex;align-items:center;gap:6px;justify-content:center}
-.icon-btn .pic-ico{width:20px;height:20px;border-radius:6px}.icon-btn .pic-ico svg{width:14px;height:14px}
+.icon-btn .pic-ico{width:24px;height:24px;border-radius:7px}.icon-btn .pic-ico svg{width:17px;height:17px}
 .options-toggle .opt-left,.sub-toggle .opt-left{display:inline-flex;align-items:center;gap:10px;min-width:0}
 .options-toggle .opt-left .pic-ico,.sub-toggle .opt-left .pic-ico{width:26px;height:26px}
 .find-row button{display:inline-flex;align-items:center;gap:6px}
@@ -717,6 +719,11 @@ input[type="range"]{accent-color:var(--accent)}
 .doc-head .format-badge .pic-ico{width:20px;height:20px;border-radius:6px}
 .doc-head .format-badge .pic-ico svg{width:14px;height:14px}
 .empty-state .pic-ico.lg{margin:0 auto 14px}
+.search-wrap .pic-ico{width:24px;height:24px;border-radius:7px}
+.search-wrap .pic-ico svg{width:17px;height:17px}
+.moon-btn{padding:4px}.moon-btn .pic-ico{width:30px;height:30px;border-radius:8px}
+.moon-btn .pic-ico svg{width:21px;height:21px}
+.panel-toggle .pic-ico{width:24px;height:24px}
 .type-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 4px}
 .type-legend .tl-item{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--body)}
 .type-legend .file-ico{width:24px;height:28px}
@@ -733,8 +740,9 @@ input[type="range"]{accent-color:var(--accent)}
 .compress-result .file-ico{width:28px;height:33px;margin-right:8px}
 .health-h{display:flex;align-items:center;gap:10px}
 @media(max-width:860px){
- .rail button .pic-ico{width:26px;height:26px}
- .tbtn .pic-ico{width:20px;height:20px}
+ .rail button .pic-ico{width:29px;height:29px}
+ .rail button .pic-ico svg{width:21px;height:21px}
+ .tbtn .pic-ico{width:23px;height:23px}
  .side-types{grid-template-columns:repeat(8,1fr)}
  .side-type{min-height:50px}
 }
@@ -810,57 +818,67 @@ function _sp(d,w){return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width
 function _fp(d,f){return '<path d="'+d+'" fill="'+(f||"#fff")+'"/>'}
 function _tx(t,size,y){return '<text x="12" y="'+(y||16.5)+'" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="'+size+'" font-weight="800" fill="#fff">'+t+'</text>'}
 var UI_ICONS={
- home:["#2563eb","Home",_fp("M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z")],
- files:["#64748b","All files",_fp("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2H3z","rgba(255,255,255,.65)")+_fp("M3 11h18l-1.6 7.2A2 2 0 0 1 17.4 20H6.2a2 2 0 0 1-2-1.6z")],
- open:["#f59e0b","Open a file",_fp("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2H3z","rgba(255,255,255,.6)")+_fp("M3 11h18l-1.6 7.2A2 2 0 0 1 17.4 20H6.2a2 2 0 0 1-2-1.6z")],
+ home:["#1d6ff2","Home",_fp("M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z")],
+ files:["#7c3aed","All files",_fp("M5 4a2 2 0 0 1 2-2h3l2 2h7a2 2 0 0 1 2 2v2H5z","rgba(255,255,255,.55)")+_fp("M3 9h18l-1.6 9.2A2 2 0 0 1 17.4 20H6.2a2 2 0 0 1-2-1.6z")],
+ open:["#0ea5e9","Open a file",_fp("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2H3z","rgba(255,255,255,.6)")+_fp("M3 11h18l-1.6 7.2A2 2 0 0 1 17.4 20H6.2a2 2 0 0 1-2-1.6z")],
  pdf:["#d43a2f","PDF",_sp("M7 3h7l4 4v14H7z")+_sp("M14 3v4h4")+_tx("PDF",5.6,16.8)],
  docs:["#2b6cb0","Word document",_sp("M7 3h7l4 4v14H7z")+_sp("M14 3v4h4")+_tx("W",10,17.5)],
  sheets:["#217a45","Excel spreadsheet",_sp("M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16",1.4)+_tx("X",9,16.8)],
  slides:["#d96c1e","PowerPoint presentation",_sp("M3 5h18v12H3z")+_sp("M12 17v3M8 21h8")+_tx("P",9,14.8)],
- code:["#5b4bc4","Code",_sp("m8.5 8-4 4 4 4M15.5 8l4 4-4 4",2.3)],
- images:["#0e8a7b","Image",_sp("M4 5h16v14H4z")+_fp("M4 19l5.5-6 3.5 3.5L16 13l4 4v2z")+_fp("M16.8 6.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z","#ffe08a")],
- media:["#c2437e","Video",_sp("M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")+_fp("M10 8.5v7l6-3.5z")],
- video:["#c2437e","Video",_sp("M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")+_fp("M10 8.5v7l6-3.5z")],
- audio:["#7a4fb5","Audio",_fp("M10 19.5A2.8 2.8 0 1 1 7.2 16.7c.6 0 1.1.2 1.6.5V5l10-2v11.3a2.8 2.8 0 1 1-1.6-2.5V6.6L10 8.4z")],
- converter:["#0f766e","Converter — swap format",_sp("M7 4v13M3.8 13.8 7 17l3.2-3.2M17 20V7M13.8 10.2 17 7l3.2 3.2",2.2)],
- combine:["#4f46e5","Combine — many pages into one",_sp("M5 3h6v8H5zM13 3h6v8h-6z",1.7)+_sp("M8 13.5v2.5M16 13.5v2.5M8 16h8M12 16v2.2",1.7)+_fp("M9.5 21h5l-2.5-3z")],
- compress:["#ea6a1e","Compress — make smaller",_sp("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",2.2)+_fp("M9.5 9.5h5v5h-5z")],
- assistant:["#b7791f","Study assistant",_sp("M5 4a2 2 0 0 1 2-2h13v16H7a2 2 0 0 0-2 2z")+_sp("M5 18a2 2 0 0 1 2-2h13")+_fp("M12 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z")],
- study:["#b7791f","Study",_sp("M5 4a2 2 0 0 1 2-2h13v16H7a2 2 0 0 0-2 2z")+_sp("M5 18a2 2 0 0 1 2-2h13")+_fp("M12 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z")],
- scanner:["#334155","Scanner — camera",_sp("M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z")+_sp("M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z")],
- favorites:["#e8a13a","Starred",_fp("m12 3.2 2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.9l-5.4 2.9 1.1-6L3.3 9.6l6-.9z")],
- recent:["#0284c7","Recent — clock",_sp("M12 21a9 9 0 1 1 9-9")+_sp("M21 3v5h-5M12 7.5V12l3.2 2",2.2)],
- create:["#16a34a","Create new",_sp("M7 3h7l4 4v14H7z")+_sp("M14 3v4h4M12.5 10v7M9 13.5h7",2.2)],
- settings:["#475569","Settings — gear",_sp("M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z")+_sp("M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1",2.2)],
- eye:["#0891b2","Eye comfort",_sp("M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z")+_fp("M12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z")],
- health:["#dc2626","Health check",_fp("M12 20.5S4 15.3 4 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9z")+_sp("M6.5 12h3l1.5-3 2 5 1.5-2h3",1.7)],
- more:["#64748b","More options",_fp("M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z")],
- back:["#475569","Back",_sp("M20 12H5M10.5 5.5 4 12l6.5 6.5",2.4)],
- download:["#2563eb","Download",_sp("M12 4v10M7.5 10.5 12 15l4.5-4.5M5 20h14",2.2)],
+ code:["#6d28d9","Code",_sp("m8.5 8-4 4 4 4M15.5 8l4 4-4 4",2.3)],
+ images:["#0d9488","Image",_sp("M4 5h16v14H4z")+_fp("M4 19l5.5-6 3.5 3.5L16 13l4 4v2z")+_fp("M16.8 6.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z","#ffe08a")],
+ media:["#e11d48","Video",_sp("M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")+_fp("M10 8.5v7l6-3.5z")],
+ video:["#e11d48","Video",_sp("M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z")+_fp("M10 8.5v7l6-3.5z")],
+ audio:["#ec4899","Audio",_fp("M10 19.5A2.8 2.8 0 1 1 7.2 16.7c.6 0 1.1.2 1.6.5V5l10-2v11.3a2.8 2.8 0 1 1-1.6-2.5V6.6L10 8.4z")],
+ converter:["#4f46e5","Converter — swap format",_sp("M7 4v13M3.8 13.8 7 17l3.2-3.2M17 20V7M13.8 10.2 17 7l3.2 3.2",2.2)],
+ combine:["#0d9488","Combine — many pages into one",_sp("M5 3h6v8H5zM13 3h6v8h-6z",1.7)+_sp("M8 13.5v2.5M16 13.5v2.5M8 16h8M12 16v2.2",1.7)+_fp("M9.5 21h5l-2.5-3z")],
+ compress:["#f2620f","Compress — make smaller",_sp("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",2.2)+_fp("M9.5 9.5h5v5h-5z")],
+ assistant:["#7c3aed","Study assistant",_sp("M5 4a2 2 0 0 1 2-2h13v16H7a2 2 0 0 0-2 2z")+_sp("M5 18a2 2 0 0 1 2-2h13")+_fp("M12 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z")],
+ study:["#7c3aed","Study",_sp("M5 4a2 2 0 0 1 2-2h13v16H7a2 2 0 0 0-2 2z")+_sp("M5 18a2 2 0 0 1 2-2h13")+_fp("M12 5.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z")],
+ scanner:["#16a34a","Scanner — camera",_sp("M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z")+_sp("M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z")],
+ favorites:["#f59e0b","Starred",_fp("m12 3.2 2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.9l-5.4 2.9 1.1-6L3.3 9.6l6-.9z")],
+ recent:["#2563eb","Recent — clock",_sp("M12 21a9 9 0 1 1 9-9")+_sp("M21 3v5h-5M12 7.5V12l3.2 2",2.2)],
+ create:["#1d6ff2","Create new",_sp("M12 5v14M5 12h14",3.2)],
+ settings:["#5b6abf","Settings — gear",_sp("M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z")+_sp("M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1",2.2)],
+ eye:["#06b6d4","Eye comfort",_sp("M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z")+_fp("M12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z")],
+ health:["#e11d48","Health check",_fp("M12 20.5S4 15.3 4 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.6c0 5.7-8 10.9-8 10.9z")+_sp("M6.5 12h3l1.5-3 2 5 1.5-2h3",1.7)],
+ more:["#7c3aed","More options",_fp("M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z")],
+ back:["#2563eb","Back",_sp("M20 12H5M10.5 5.5 4 12l6.5 6.5",2.4)],
+ download:["#1d6ff2","Download",_sp("M12 4v10M7.5 10.5 12 15l4.5-4.5M5 20h14",2.2)],
  search:["#0284c7","Search",_sp("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.5 20.5 16 16",2.2)],
  attach:["#4f46e5","Attach files",_sp("M20 12.5 11 21.5a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.85 1.85 0 0 1-2.6-2.6l8-8",1.9)],
- clear:["#94a3b8","Clear",_sp("M6 6l12 12M18 6 6 18",2.4)],
+ clear:["#e11d48","Clear",_sp("M6 6l12 12M18 6 6 18",2.4)],
  trash:["#dc2626","Delete",_sp("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",1.9)],
  pencil:["#b7791f","Rename / edit",_sp("M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3",1.9)],
- copy:["#64748b","Copy",_sp("M9 9h11v11H9zM5 15H4V4h11v1",1.9)],
+ copy:["#7c3aed","Copy",_sp("M9 9h11v11H9zM5 15H4V4h11v1",1.9)],
  tag:["#0f766e","Tags",_sp("M3 3h8l10 10-8 8L3 11z")+_fp("M7.5 6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z")],
- star:["#e8a13a","Star",_fp("m12 3.2 2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.9l-5.4 2.9 1.1-6L3.3 9.6l6-.9z")],
- zip:["#8a6d1f","ZIP archive",_sp("M7 3h10v18H7z")+_sp("M12 3v3M12 8v2M12 12v2M12 16v2",1.8)],
- note:["#eab308","Note",_fp("M6 3h13v13l-5 5H6z")+_fp("M19 16h-5v5z","rgba(0,0,0,.25)")+_sp("M9 8h7M9 12h5",1.7)],
+ star:["#f59e0b","Star",_fp("m12 3.2 2.7 5.5 6 .9-4.4 4.2 1.1 6L12 16.9l-5.4 2.9 1.1-6L3.3 9.6l6-.9z")],
+ zip:["#b45309","ZIP archive",_sp("M7 3h10v18H7z")+_sp("M12 3v3M12 8v2M12 12v2M12 16v2",1.8)],
+ note:["#d97706","Note",_fp("M6 3h13v13l-5 5H6z")+_fp("M19 16h-5v5z","rgba(0,0,0,.25)")+_sp("M9 8h7M9 12h5",1.7)],
  thumbs:["#0284c7","Page thumbnails",_sp("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",1.7)],
  extract:["#0f766e","Extract pages",_sp("M7 3h7l4 4v14H7z")+_sp("M14 3v4h4M9.5 15h6M13 12.5l2.5 2.5L13 17.5",1.8)],
  watermark:["#7a4fb5","Watermark",_sp("M9 11a3 3 0 1 1 6 0c0 2 1 3 1 5H8c0-2 1-3 1-5z")+_sp("M4 20h16M6 16h12",1.9)],
  rotate:["#0284c7","Rotate",_sp("M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5",2.1)],
- text:["#5b6b7c","Text",_sp("M7 3h7l4 4v14H7z")+_sp("M9.5 11h6M9.5 14.5h6M9.5 18h4",1.7)],
+ text:["#3b82f6","Text",_sp("M7 3h7l4 4v14H7z")+_sp("M9.5 11h6M9.5 14.5h6M9.5 18h4",1.7)],
  install:["#16a34a","Install as app",_sp("M8 3h8v18H8zM11 18.5h2",1.9)+_sp("M12 6v6M9.5 9.5 12 12l2.5-2.5",1.8)],
- focus:["#334155","Focus mode",_sp("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",2.2)],
+ focus:["#4f46e5","Focus mode",_sp("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",2.2)],
  check:["#16a34a","Check",_sp("m5 12.5 4.5 4.5L19 7.5",2.6)],
- refresh:["#0284c7","Refresh",_sp("M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5",2.1)]
+ refresh:["#0284c7","Refresh",_sp("M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5",2.1)],
+ menu:["#2563eb","Menu",_sp("M4 7h16M4 12h16M4 17h16",2.6)],
+ moon:["#1e2a6e","Black / white theme",_fp("M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z","#ffd94d")+_fp("M17.5 4l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z","#fff3b0")],
+ prev:["#2563eb","Previous page",_sp("M14.5 5 8 12l6.5 7",2.8)],
+ next:["#2563eb","Next page",_sp("m9.5 5 6.5 7-6.5 7",2.8)],
+ fullscreen:["#334155","Full screen",_sp("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",2.4)],
+ play:["#e11d48","Play",_fp("M8 5v14l11-7z")],
+ pause:["#e11d48","Pause",_fp("M7 5h3.6v14H7zM13.4 5H17v14h-3.6z")],
+ volume:["#ec4899","Sound on",_fp("M4 9.5v5h3.5L13 19V5L7.5 9.5z")+_sp("M16 9.5a3.6 3.6 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10",2)],
+ mute:["#94a3b8","Muted",_fp("M4 9.5v5h3.5L13 19V5L7.5 9.5z")+_sp("m16.5 9.5 5 5M21.5 9.5l-5 5",2.2)],
+ pip:["#0d9488","Picture in picture",_sp("M3 5h18v14H3z",1.9)+_fp("M12.5 12.5h6.5v5h-6.5z")]
 };
 UI_ICONS["new"]=UI_ICONS.create;
 function uiIcon(name,label,cls){
  var m=UI_ICONS[name]||UI_ICONS.files;
- return '<span class="pic-ico'+(cls?" "+cls:"")+'" style="background:'+m[0]+'" title="'+esc(label||m[1])+'" aria-hidden="true">'+
+ return '<span class="pic-ico'+(cls?" "+cls:"")+'" style="background-color:'+m[0]+'" title="'+esc(label||m[1])+'" aria-hidden="true">'+
   '<svg viewBox="0 0 24 24" aria-hidden="true">'+m[2]+'</svg></span>';
 }
 var FILE_SPEC={
@@ -1055,9 +1073,9 @@ $("app").innerHTML=
  uiIcon("back","Back")+
  '<span>Back</span></button>'+
  '<button class="tbtn panel-toggle" id="panelToggle" type="button" aria-expanded="false" aria-label="Menu">'+
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
+ uiIcon("menu","Menu")+'</button>'+
  '<div class="doc-title"><strong id="docName">Allora</strong><span id="docMeta">All files, one workspace</span></div>'+
- '<label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'+
+ '<label class="search-wrap">'+uiIcon("search","Search")+
  '<input type="search" id="globalSearch" placeholder="Search for documents" aria-label="Search for documents" autocomplete="off"></label>'+
  '<button class="tbtn primary" id="openBtn" type="button" title="Open a file" aria-label="Open a file">'+uiIcon("open","Open a file")+'<span class="lbl">Open</span></button>'+
  '<button class="tbtn" id="combineBtnTop" type="button" aria-pressed="false" aria-label="Combine files into one PDF" title="Attach multiple PDFs or images and download one PDF">'+
@@ -1066,17 +1084,17 @@ $("app").innerHTML=
  '<button class="tbtn" id="compressBtnTop" type="button" aria-pressed="false" aria-label="Compress a PDF or image" title="Compress a PDF or image — no need to open or read it first">'+
  uiIcon("compress","Compress — make smaller")+
  '<span class="lbl">Compress</span></button>'+
- '<div class="page-box" id="pageBox" hidden><button class="tbtn" id="prevBtn" type="button" aria-label="Previous page">‹</button>'+
+ '<div class="page-box" id="pageBox" hidden><button class="tbtn" id="prevBtn" type="button" aria-label="Previous page" title="Previous page">'+uiIcon("prev","Previous page")+'</button>'+
  '<input id="pageInput" type="number" min="1" value="1" aria-label="Page number"><span id="pageTotal">/ 1</span>'+
- '<button class="tbtn" id="nextBtn" type="button" aria-label="Next page">›</button></div>'+
+ '<button class="tbtn" id="nextBtn" type="button" aria-label="Next page" title="Next page">'+uiIcon("next","Next page")+'</button></div>'+
  '<div class="page-box" id="zoomBox" hidden><button class="tbtn" id="zoomOut" type="button" aria-label="Zoom out">−</button>'+
  '<span class="zoom-label" id="zoomLabel">100%</span><button class="tbtn" id="zoomIn" type="button" aria-label="Zoom in">+</button>'+
  '<button class="tbtn" id="fitBtn" type="button"><span class="lbl">Fit</span></button>'+
- '<button class="tbtn" id="rotateBtn" type="button" aria-label="Rotate pages" hidden>⟳</button>'+
- '<button class="tbtn" id="favBtn" type="button" aria-label="Favorite this file" hidden>☆</button>'+
- '<button class="tbtn" id="fullBtn" type="button" aria-label="Full screen">⛶</button></div>'+
+ '<button class="tbtn" id="rotateBtn" type="button" aria-label="Rotate pages" title="Rotate pages" hidden>'+uiIcon("rotate","Rotate pages")+'</button>'+
+ '<button class="tbtn" id="favBtn" type="button" aria-label="Favorite this file" title="Star this file" hidden>'+uiIcon("star","Star this file")+'</button>'+
+ '<button class="tbtn" id="fullBtn" type="button" aria-label="Full screen" title="Full screen">'+uiIcon("fullscreen","Full screen")+'</button></div>'+
  '<button class="tbtn moon-btn" id="moonBtn" type="button" aria-pressed="false" aria-label="Switch to white theme" title="Switch to white theme">'+
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>'+
+ uiIcon("moon","Black / white theme")+'</button>'+
 '</div><div class="tabs" id="tabs" role="group" aria-label="Open files"></div>'+
 '<div class="progress"><i id="progressBar"></i></div>'+
 '<div class="reader" id="reader"><div class="pages" id="pages"></div></div></div>';
@@ -1280,7 +1298,8 @@ function renderTabs(){
   });
   t.appendChild(b);
  });
- var af=activeFile();$("favBtn").textContent=af&&isFav(af.name)?"★":"☆";
+ var af=activeFile();$("favBtn").innerHTML=uiIcon("star",af&&isFav(af.name)?"Starred":"Star this file");
+ $("favBtn").style.opacity=af&&isFav(af.name)?"1":".55";
 }
 function motionOK(){
  return !root.classList.contains("reduce-motion")&&
@@ -1738,14 +1757,14 @@ function fileTable(entries,grouped){
   var actions=document.createElement("span");actions.className="ft-actions";
   var star=document.createElement("button");star.type="button";
   star.className="icon-btn"+(isFav(r.name)?" star-on":"");
-  star.textContent=isFav(r.name)?"★":"☆";
+  star.innerHTML=uiIcon("star",isFav(r.name)?"Starred":"Star");star.style.opacity=isFav(r.name)?"1":".5";
   star.setAttribute("aria-label",(isFav(r.name)?"Unstar ":"Star ")+r.name);
   star.addEventListener("click",function(e){e.stopPropagation();
    toggleFav(r.name,r.size);updateSideCounts();showView(state.view)});
   actions.appendChild(star);
   if(r.entry){
    var dl=document.createElement("button");dl.type="button";dl.className="icon-btn";
-   dl.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+   dl.innerHTML=uiIcon("download","Download");
    dl.setAttribute("aria-label","Download "+r.name);dl.title="Download";
    dl.addEventListener("click",function(e){e.stopPropagation();download(r.entry.file,r.name)});
    actions.appendChild(dl);
@@ -1787,7 +1806,7 @@ function viewHome(){
  var head=document.createElement("div");head.className="ws-head";
  head.innerHTML="<h1>"+(q?"Search results":"Recent")+"</h1>";
  var refresh=document.createElement("button");refresh.type="button";refresh.className="icon-btn";
- refresh.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>';
+ refresh.innerHTML=uiIcon("refresh","Refresh");
  refresh.setAttribute("aria-label","Refresh recent files");refresh.title="Refresh";
  refresh.addEventListener("click",function(){viewHome();updateSideCounts()});
  head.appendChild(refresh);
@@ -3786,13 +3805,13 @@ function showMedia(file,kind){
   var b=document.createElement("button");b.type="button";b.className="btn small ghost";
   b.innerHTML=label;b.title=title;b.setAttribute("aria-label",title);return b;
  }
- var playBtn=ctlBtn("▶","Play");
+ var playBtn=ctlBtn(uiIcon("play","Play"),"Play");
  var seek=document.createElement("input");seek.type="range";seek.min=0;seek.max=1000;seek.value=0;
  seek.style.flex="1 1 160px";seek.style.accentColor="var(--accent)";seek.style.minHeight="36px";
  seek.setAttribute("aria-label","Seek");
  var time=document.createElement("span");time.className="note";time.style.whiteSpace="nowrap";
  time.textContent="0:00 / 0:00";
- var muteBtn=ctlBtn("🔊","Mute");
+ var muteBtn=ctlBtn(uiIcon("volume","Sound on"),"Mute");
  var vol=document.createElement("input");vol.type="range";vol.min=0;vol.max=100;vol.value=100;
  vol.style.width="84px";vol.style.accentColor="var(--accent)";vol.style.minHeight="36px";
  vol.setAttribute("aria-label","Volume");
@@ -3813,7 +3832,7 @@ function showMedia(file,kind){
  });
  bar.appendChild(speeds);
  if(kind==="video"&&document.pictureInPictureEnabled&&el.requestPictureInPicture){
-  var pipBtn=ctlBtn("⧉","Picture in picture");
+  var pipBtn=ctlBtn(uiIcon("pip","Picture in picture"),"Picture in picture");
   pipBtn.addEventListener("click",function(){
    if(document.pictureInPictureElement)document.exitPictureInPicture().catch(function(){});
    else el.requestPictureInPicture().catch(function(){toast("Picture in picture is not available for this video.")});
@@ -3821,7 +3840,7 @@ function showMedia(file,kind){
   bar.appendChild(pipBtn);
  }
  if(kind==="video"){
-  var fsBtn=ctlBtn("⛶","Full screen");
+  var fsBtn=ctlBtn(uiIcon("fullscreen","Full screen"),"Full screen");
   fsBtn.addEventListener("click",function(){
    if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
    else if(el.webkitEnterFullscreen)el.webkitEnterFullscreen();
@@ -3829,10 +3848,10 @@ function showMedia(file,kind){
   bar.appendChild(fsBtn);
  }
  var dl=document.createElement("button");dl.type="button";dl.className="btn small ghost";
- dl.textContent="Download";dl.addEventListener("click",function(){download(file,file.name)});
+ dl.innerHTML=uiIcon("download","Download")+"Download";dl.addEventListener("click",function(){download(file,file.name)});
  bar.appendChild(dl);
  box.appendChild(bar);
- function syncPlay(){playBtn.innerHTML=el.paused||el.ended?"▶":"❚❚";
+ function syncPlay(){playBtn.innerHTML=uiIcon(el.paused||el.ended?"play":"pause",el.paused||el.ended?"Play":"Pause");
   playBtn.title=el.paused||el.ended?"Play":"Pause";
   playBtn.setAttribute("aria-label",playBtn.title)}
  playBtn.addEventListener("click",function(){
@@ -3849,9 +3868,9 @@ function showMedia(file,kind){
   if(!seeking&&isFinite(el.duration)&&el.duration>0)seek.value=Math.round(el.currentTime/el.duration*1000);
   time.textContent=fmtClock(el.currentTime)+" / "+fmtClock(el.duration)});
  vol.addEventListener("input",function(){el.volume=vol.value/100;el.muted=vol.value==="0";
-  muteBtn.innerHTML=el.muted?"🔇":"🔊"});
+  muteBtn.innerHTML=uiIcon(el.muted?"mute":"volume",el.muted?"Muted":"Sound on")});
  muteBtn.addEventListener("click",function(){el.muted=!el.muted;
-  muteBtn.innerHTML=el.muted?"🔇":"🔊";muteBtn.title=el.muted?"Unmute":"Mute"});
+  muteBtn.innerHTML=uiIcon(el.muted?"mute":"volume",el.muted?"Muted":"Sound on");muteBtn.title=el.muted?"Unmute":"Mute"});
  el.addEventListener("loadedmetadata",function(){
   var dur=meta.querySelector('[data-meta="dur"]');
   if(dur)dur.textContent="Duration "+fmtClock(el.duration);
