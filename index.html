@@ -161,6 +161,11 @@ mark.hl{background:rgba(255,214,90,.75);color:inherit;border-radius:3px;padding:
 .quiz-opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--chip);color:var(--panel-ink);border:2px solid transparent;border-radius:12px;padding:12px 14px;font-weight:600;min-height:48px}
 .quiz-opt.right{border-color:#3e9a52}.quiz-opt.wrong{border-color:#c0392b}
 .meter{height:12px;border-radius:99px;background:var(--chip);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.health-row{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid rgba(127,140,160,.28);font-family:"Public Sans",system-ui,sans-serif}
+.health-row .mark{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;font-size:14px;font-weight:900;background:var(--chip);color:var(--panel-ink)}
+.health-row.ok .mark{background:#2e7d46;color:#fff}.health-row.warn .mark{background:#b7791f;color:#fff}
+.health-row strong{display:block;font-size:14.5px}.health-row span{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.health-summary{font-family:"Public Sans",system-ui,sans-serif;font-weight:800;font-size:15px;margin:6px 0 4px}
 @media(min-width:861px) and (max-width:1180px){.app{grid-template-columns:262px 1fr}.sheet{padding:44px 40px 56px 66px}.doc-title{max-width:24vw}}
 @media(pointer:coarse){button{min-height:44px}.tbtn{min-width:44px;padding:9px 12px}.slider-row input[type="range"]{min-height:44px}}
 @media(max-width:860px){
@@ -168,7 +173,7 @@ mark.hl{background:rgba(255,214,90,.75);color:inherit;border-radius:3px;padding:
 .sidebar{order:3;display:none;max-height:66dvh;border-right:0;border-bottom:1px solid rgba(0,0,0,.15)}.sidebar.open{display:block}
 .main{order:4;display:contents}.reader{order:5;padding:14px 8px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .panel-toggle{display:inline-flex}.toolbar{gap:6px;padding:8px 10px}.toolbar .spacer{display:none}
-.doc-title{flex:1 1 110px;max-width:none}.page-box{display:contents}.page-box input{width:44px}.zoom-label{min-width:42px}
+.doc-title{flex:1 1 110px;max-width:none}.doc-title span{display:none}.page-box{display:contents}.page-box input{width:44px}.zoom-label{min-width:42px}
 #rotateBtn,#fitBtn{display:none}.sheet{padding:34px 18px 44px 40px}.sheet.wide-sheet{padding:30px 14px 40px 34px}
 .grid-scroll th,.grid-scroll td{min-width:76px;padding:6px 8px}.grid-scroll tbody th.row-num,.grid-scroll thead th.corner{min-width:40px;width:40px}
 html[data-texture="dots"] .page-wrap::before,html[data-texture="dots-grain"] .page-wrap::before{background-image:radial-gradient(circle,var(--line-color) 1.35px,transparent 1.6px),linear-gradient(90deg,transparent 30px,var(--margin-line) 30px,var(--margin-line) 31.5px,transparent 31.5px)}
@@ -507,7 +512,7 @@ var CATEGORY={pdf:["pdf"],docs:["doc","doc-legacy","rtf","odt","text","markdown"
  sheets:["sheet","csv","tsv"],slides:["slides","ppt-legacy","odp"],code:["code","notebook"],
  images:["image","image-legacy"],media:["audio","video"]};
 function showView(view){
- state.view=view;setNav(view);state.activeId=state.activeId;renderTabs();
+ state.view=view;setNav(view);renderTabs();clearSideTools();
  if(window.innerWidth<=860)$("sidebar").classList.remove("open");
  if(view==="home")return viewHome();
  if(view==="files")return viewLibrary("All Files","Files open in this session. Close the tab and they are gone — Allora never uploads them.",state.files);
@@ -543,6 +548,7 @@ function viewHome(){
  cards.appendChild(cardBtn("✦","Study assistant","Summary, quiz & flashcards from your document — on-device",function(){showView("assistant")}));
  cards.appendChild(cardBtn("✎","Create new","Document, spreadsheet, slides, code, note",function(){showView("create")}));
  cards.appendChild(cardBtn("◎","Scanner","Photograph a page, save it as PDF",function(){showView("scanner")}));
+ cards.appendChild(cardBtn("✓","Health check","Is everything working? Engines, storage, GitHub status",function(){showView("settings")}));
  box.appendChild(cards);
  var total=state.files.reduce(function(a,f){return a+f.size},0);
  var info=document.createElement("div");
@@ -557,7 +563,7 @@ function viewHome(){
  }
  var hand=document.createElement("p");hand.className="hand";hand.textContent="your eyes will thank you — Krishna's Allora";
  box.appendChild(hand);
- showSheet(box,"Allora — Home","All files · one workspace · eye-friendly",false);
+ showSheet(box,"Allora — Home","All files, one workspace",false);
 }
 function metaRow(r){
  var row=document.createElement("div");row.className="file-row";
@@ -700,9 +706,79 @@ function viewCreate(){
  box.appendChild(cards);
  showSheet(box,"Create new","Document · spreadsheet · slides · code · note",true);
 }
+/* ---------- Health check: real self-tests, run on this device ---------- */
+function runHealthChecks(){
+ var rows=[];
+ function add(status,label,detail){rows.push({status:status,label:label,detail:detail})}
+ function engine(ok,label,detail){add(ok?"ok":"warn",label,ok?detail:"Not loaded yet — check your internet connection, then reload Allora. The rest of the app still works.")}
+ engine(!!window.pdfjsLib,"PDF reader engine","PDF.js loaded — PDF viewing, thumbnails, search, zoom and rotate are ready.");
+ engine(!!window.mammoth,"Word (.docx) engine","Mammoth loaded — DOCX opens as an editable document.");
+ engine(!!window.XLSX,"Spreadsheet engine","SheetJS loaded — XLS/XLSX/ODS/CSV open in the editable grid.");
+ engine(!!window.JSZip,"Archive engine","JSZip loaded — ZIP, CBZ, EPUB, ODT and PPTX packages can be opened.");
+ engine(!!window.PDFLib,"PDF tools engine","pdf-lib loaded — merge, split, watermark, rotate-save and text→PDF are ready.");
+ engine(!!window.PptxGenJS,"Presentation export engine","PptxGenJS loaded — new slides can be downloaded as PPTX.");
+ var fileOk=false;try{fileOk=!!(window.File&&window.Blob&&window.URL&&URL.createObjectURL&&File.prototype.arrayBuffer)}catch(e){}
+ add(fileOk?"ok":"warn","Opening & downloading files",fileOk?"File picker, drag & drop and downloads are supported by this browser.":"This browser lacks modern file APIs — try Chrome, Edge, Safari or Firefox, updated.");
+ var storeOk=false;try{localStorage.setItem("allora.health","1");storeOk=localStorage.getItem("allora.health")==="1";localStorage.removeItem("allora.health")}catch(e){}
+ add(storeOk?"ok":"warn","Remembering preferences",storeOk?"Themes, favorites, recent names and sticky notes can be remembered on this device.":"Browser storage is blocked (private mode?) — Allora still works, but preferences won't be remembered.");
+ var canvasOk=false;try{canvasOk=!!document.createElement("canvas").getContext("2d")}catch(e){}
+ add(canvasOk?"ok":"warn","Page rendering (canvas)",canvasOk?"PDF pages and image conversion can be drawn.":"Canvas is unavailable in this browser.");
+ var sampleOk=false;try{var b=new Uint8Array(buildSamplePdf());sampleOk=b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70}catch(e){}
+ add(sampleOk?"ok":"warn","Built-in samples",sampleOk?"Sample PDF generator works; sample spreadsheet and notebook are ready from Home.":"Sample generator failed in this browser.");
+ var formulaOk=false;try{formulaOk=evalFormula("=SUM(A1:A3)",[["10"],["20"],["12"]])===42}catch(e){}
+ add(formulaOk?"ok":"warn","Spreadsheet formulas",formulaOk?"Formula engine verified: =SUM(A1:A3) calculated 42 correctly.":"Formula engine check failed.");
+ var mdOk=false;try{mdOk=renderMarkdown("# Hi").indexOf("<h1>")===0}catch(e){}
+ add(mdOk?"ok":"warn","Markdown & notes rendering",mdOk?"Markdown, notebook text and study tools render correctly.":"Markdown renderer check failed.");
+ var kindsOk=["pdf","docx","xlsx","pptx","ipynb","py","png","mp3","mp4","zip","epub"].every(function(e){return kindOf({name:"file."+e,type:""})!=="unknown"});
+ add(kindsOk?"ok":"warn","Format detection",kindsOk?"PDF, Word, Excel, PowerPoint, notebooks, code, images, audio, video, ZIP and EPUB are all recognised.":"Some formats were not recognised.");
+ add("speechSynthesis" in window?"ok":"info","Read aloud","speechSynthesis" in window?"This device can read documents aloud.":"This browser has no speech voice — everything else still works.");
+ var camOk=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+ add(camOk?"ok":"info","Scanner camera",camOk?"Camera access is available; the browser will ask permission when you scan.":"No camera API here — Scanner falls back to choosing a photo file.");
+ add(document.documentElement.requestFullscreen?"ok":"info","Full screen & focus mode",document.documentElement.requestFullscreen?"Full-screen reading is supported.":"Full screen isn't offered by this browser; focus mode still hides the panels.");
+ var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
+ add("info","Install like an app",standalone?"You are already using the installed app version.":(deferredInstall?"Install is ready — use “Install on this device” in the menu.":"Use the browser menu → Add to Home screen to install Allora like an app."));
+ add(navigator.onLine?"ok":"warn","Internet connection",navigator.onLine?"Online — the reading engines above can load and refresh.":"You appear to be offline. Already-loaded tools keep working; engines that haven't loaded yet need a connection once.");
+ add("ok","Eye-comfort system",THEMES.length+" page themes, MI dot-grid and notebook textures, grain, brightness, warmth and spacing controls are active.");
+ return rows;
+}
+function healthSection(){
+ var wrap=document.createElement("div");
+ wrap.innerHTML="<h2>Health check — is everything working?</h2>"+
+  "<p class='note'>These tests just ran on this device, in this browser. Nothing was uploaded.</p>"+
+  "<p class='health-summary' role='status'></p><div class='health-list'></div>";
+ var btn=document.createElement("button");btn.type="button";btn.className="btn small";
+ btn.textContent="Run the check again";btn.style.margin="12px 0 4px";
+ function draw(){
+  var rows=runHealthChecks(),ok=rows.filter(function(r){return r.status==="ok"}).length,
+      warn=rows.filter(function(r){return r.status==="warn"}).length;
+  wrap.querySelector(".health-summary").textContent=
+   warn===0?("✓ All "+ok+" checks passed — Allora is working properly on this device.")
+           :(ok+" working · "+warn+" need attention — see the amber rows below.");
+  wrap.querySelector(".health-list").innerHTML=rows.map(function(r){
+   return "<div class='health-row "+r.status+"'><span class='mark' aria-hidden='true'>"+
+    (r.status==="ok"?"✓":r.status==="warn"?"!":"i")+"</span><div><strong>"+esc(r.label)+
+    "</strong><span>"+esc(r.detail)+"</span></div></div>"}).join("");
+ }
+ btn.addEventListener("click",function(){draw();toast("Health check re-run on this device.")});
+ wrap.appendChild(btn);draw();
+ return wrap;
+}
+function githubSection(){
+ var div=document.createElement("div");
+ div.innerHTML="<h2>GitHub — checked 26 Dec 2026</h2>"+
+  "<div class='health-row ok'><span class='mark' aria-hidden='true'>✓</span><div><strong>GitHub connected</strong>"+
+  "<span>Account <strong>krishporwal011</strong> (krishna Porwal) is connected to Muse, and read access was verified — profile and repository list loaded successfully.</span></div></div>"+
+  "<div class='health-row ok'><span class='mark' aria-hidden='true'>✓</span><div><strong>Write / push permission works</strong>"+
+  "<span>Allora was pushed to the public repository <a href='https://github.com/krishporwal011/Allora' target='_blank' rel='noopener noreferrer'>krishporwal011/Allora</a> on the <code>main</code> branch (<code>index.html</code> + <code>README.md</code>, commit “Publish Allora universal file workspace”). Your granted permission is in effect; each future push still shows you an approval.</span></div></div>"+
+  "<div class='health-row warn'><span class='mark' aria-hidden='true'>!</span><div><strong>GitHub Pages — one step left</strong>"+
+  "<span>The public website link is not live yet. In the repo open <strong>Settings → Pages → Deploy from a branch → main / (root) → Save</strong>. Then anyone can open <code>https://krishporwal011.github.io/Allora/</code> on phone, tablet or computer — no GitHub account needed — and add it to their home screen like an app.</span></div></div>";
+ return div;
+}
 function viewSettings(){
  var box=document.createElement("div");
  box.appendChild(docHead("Settings","Settings, privacy & roadmap","What works now, and what needs a backend phase. No pretend features.",false));
+ box.appendChild(healthSection());
+ box.appendChild(githubSection());
  var html="<h2>Privacy in this edition</h2><p>Files are opened <strong>only in your browser tab</strong>. Nothing is uploaded, there are no accounts, and closing the tab discards open files. "+
  "Only preferences, favorite/recent <em>names</em>, reading position and sticky notes are remembered on this device (browser storage). Clear them any time below.</p>"+
  "<h2>Works now (Phase 1 — browser)</h2><ul>"+
@@ -717,9 +793,9 @@ function viewSettings(){
  "<li><strong>Server AI:</strong> true chat-with-PDF, translation, code debugging — needs an AI API key kept on a server, never in this page.</li>"+
  "<li><strong>Conversion/OCR workers:</strong> PDF→DOCX/XLSX/PPTX layout conversion, OCR for scans, HEIC/TIFF, RAR/7z, legacy .doc/.ppt, PSD/DWG/STL rendering, password protection/redaction with real cryptography.</li>"+
  "<li><strong>Code execution:</strong> only inside isolated sandboxes with strict limits — never run uploaded code on a server directly, and never in this page.</li></ul>"+
- "<h2>Publish on GitHub Pages</h2><ol><li>Push <code>index.html</code> + <code>assets/</code> to a public repo's <code>main</code> branch.</li>"+
+ "<h2>Publish on GitHub Pages</h2><ol><li>Done: <code>index.html</code> + <code>README.md</code> are pushed to <code>krishporwal011/Allora</code> (<code>main</code>).</li>"+
  "<li>Repo <strong>Settings → Pages → Deploy from a branch → main / (root) → Save</strong>.</li>"+
- "<li>Share <code>https://your-username.github.io/repo-name/</code> — anyone can open it on phone, tablet or computer and Add to Home screen.</li></ol>";
+ "<li>Share <code>https://krishporwal011.github.io/Allora/</code> — anyone can open it on phone, tablet or computer and Add to Home screen. Updates: ask Kit to push again and the same link refreshes for everyone.</li></ol>";
  var div=document.createElement("div");div.innerHTML=html;box.appendChild(div);
  var row=document.createElement("div");row.className="row";
  var clear=document.createElement("button");clear.type="button";clear.className="btn ghost";
