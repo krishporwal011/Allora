@@ -24,7 +24,7 @@
 body{margin:0;font-family:"Public Sans",system-ui,-apple-system,sans-serif;background:var(--desk);color:var(--ui-ink);overflow:hidden;transition:background .3s,color .3s}
 button,input,select,textarea{font:inherit}button{min-height:40px;cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
-:root{--grain-opacity:.16;--line-opacity:.62;--bright:1;--warm:0;--soft:.97;--dot-gap:24px;--read-size:17.5px;--read-leading:1.75;--read-word:0;--read-font:"Source Serif 4",Georgia,serif;--page-gap:30px}
+:root{--sidebar-w:344px;--grain-opacity:.16;--line-opacity:.62;--bright:1;--warm:0;--soft:.97;--dot-gap:24px;--read-size:17.5px;--read-leading:1.75;--read-word:0;--read-font:"Source Serif 4",Georgia,serif;--page-gap:30px}
 html[data-theme="notebook"]{--desk:#e9edf2;--desk-2:#e9edf2;--panel:#ffffff;--panel-ink:#1c2733;--muted:#66727f;--paper:#ffffff;--ink:#1c2733;--accent:#2456a6;--accent-ink:#fff;--chip:#eef2f7;--line-color:rgba(74,130,200,.30);--margin-line:rgba(224,90,90,.42);--page-filter:brightness(1.005) contrast(.99);--ui-ink:#1c2733;--bar:#ffffff}
 html[data-theme="white"]{--desk:#eceef1;--desk-2:#eceef1;--panel:#fff;--panel-ink:#171a1f;--muted:#626a76;--paper:#fff;--ink:#15181d;--accent:#171a1f;--accent-ink:#fff;--chip:#eef0f3;--line-color:rgba(60,80,120,.22);--margin-line:rgba(220,80,80,.4);--page-filter:none;--ui-ink:#171a1f;--bar:rgba(255,255,255,.95)}
 html[data-theme="black"]{--desk:#050507;--desk-2:#0b0b10;--panel:#141419;--panel-ink:#eceaf2;--muted:#9b98a8;--paper:#101014;--ink:#e9e7ef;--accent:#e8c476;--accent-ink:#171204;--chip:#22222b;--line-color:rgba(190,200,255,.16);--margin-line:rgba(255,120,120,.35);--page-filter:invert(1) hue-rotate(180deg) brightness(.94) contrast(.88);--ui-ink:#eceaf2;--bar:rgba(12,12,16,.95)}
@@ -33,11 +33,11 @@ html[data-theme="sage"]{--desk:#5f7263;--desk-2:#4c5f51;--panel:#eef3ea;--panel-
 html[data-theme="ocean"]{--desk:#081826;--desk-2:#0c2438;--panel:#0f2a40;--panel-ink:#dceefc;--muted:#8fb2cc;--paper:#0d2438;--ink:#dceefc;--accent:#5cc8e6;--accent-ink:#04222e;--chip:#173a55;--line-color:rgba(120,200,240,.18);--margin-line:rgba(255,140,140,.35);--page-filter:invert(1) hue-rotate(195deg) brightness(.92) contrast(.86) saturate(.75);--ui-ink:#dceefc;--bar:rgba(8,24,38,.95)}
 html[data-theme="dusk"]{--desk:#2a2138;--desk-2:#1e1729;--panel:#372c4c;--panel-ink:#f0e9fb;--muted:#b3a4cf;--paper:#2e2442;--ink:#f0e9fb;--accent:#c9a6f2;--accent-ink:#241233;--chip:#453763;--line-color:rgba(205,180,255,.18);--margin-line:rgba(255,150,170,.35);--page-filter:invert(1) hue-rotate(225deg) brightness(.93) contrast(.87) saturate(.8);--ui-ink:#f0e9fb;--bar:rgba(30,23,41,.95)}
 html[data-theme="rose"]{--desk:#9c6b72;--desk-2:#82555e;--panel:#fbf0f0;--panel-ink:#44262c;--muted:#8a5f66;--paper:#fdf3f2;--ink:#402329;--accent:#b44a5e;--accent-ink:#fff;--chip:#f6dedd;--line-color:rgba(190,90,110,.28);--margin-line:rgba(180,60,80,.45);--page-filter:sepia(.3) hue-rotate(-18deg) brightness(.99) contrast(.94);--ui-ink:#fff4f4;--bar:rgba(68,38,44,.94)}
-.app{display:grid;grid-template-columns:292px 1fr;height:100dvh}
-.sidebar{background:var(--panel);color:var(--panel-ink);padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;border-right:1px solid rgba(127,140,160,.3)}
+.app{display:grid;grid-template-columns:var(--sidebar-w) 12px minmax(0,1fr);height:100dvh}
+.sidebar{background:var(--panel);color:var(--panel-ink);padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;overflow-x:hidden;min-width:0}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--desk)}
 .toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--bar);color:var(--ui-ink);border-bottom:1px solid rgba(127,140,160,.28);z-index:6}
-html.focus .toolbar,html.focus .sidebar{display:none}html.focus .app{grid-template-columns:1fr}
+html.focus .toolbar,html.focus .sidebar,html.focus .splitter{display:none}html.focus .app{grid-template-columns:1fr}
 .toolbar .spacer{flex:1}.doc-title{min-width:0;max-width:34vw}.doc-title strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc-title span{display:block;font-size:11.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(127,140,160,.35);background:transparent;color:inherit;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;min-width:40px;justify-content:center}
@@ -100,9 +100,10 @@ textarea.field{min-height:90px;resize:vertical}.note{font-size:13px;color:var(--
 .back-btn{flex:none;min-height:44px;padding:9px 15px 9px 10px;font-size:14px;font-weight:750;border-radius:11px}
 .back-btn svg{width:19px;height:19px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
-.nav button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid transparent;background:transparent;color:var(--panel-ink);border-radius:11px;padding:9px 10px;font-size:13px;font-weight:700;min-height:44px}
+.nav button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid transparent;background:transparent;color:var(--panel-ink);border-radius:11px;padding:9px 10px;font-size:13px;font-weight:700;min-height:44px;min-width:0;overflow:hidden}
 .nav button:hover{background:var(--chip)}.nav button[aria-pressed="true"]{background:var(--chip);border-color:var(--accent)}
 .nav svg{width:17px;height:17px;flex:none}
+.nav-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .open-big{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700;min-height:50px;margin-top:18px}
 .hint{font-size:12.5px;line-height:1.55;color:var(--muted);margin:10px 2px 0}
 .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -132,6 +133,24 @@ select.field{color:var(--panel-ink)} .sheet select.field{color:var(--ink)}
 #ruler{position:fixed;left:0;right:0;height:44px;z-index:40;pointer-events:none;background:rgba(255,214,90,.20);box-shadow:0 -2px 0 rgba(255,180,40,.55),0 2px 0 rgba(255,180,40,.55)}
 #focusExit{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;border:0;border-radius:99px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .panel-toggle{display:none}
+/* Draggable divider between the menu panel and the document view */
+.splitter{position:relative;z-index:30;cursor:col-resize;touch-action:none;background:var(--panel);color:var(--panel-ink);outline-offset:-3px}
+.splitter::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%);background:rgba(127,140,160,.45);transition:background .15s,width .15s}
+.splitter:hover::before,.splitter:focus-visible::before,body.resizing .splitter::before{width:3px;background:var(--accent)}
+.splitter-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:23px;height:60px;border-radius:99px;display:grid;place-items:center;background:var(--panel);color:var(--muted);border:1.5px solid rgba(127,140,160,.55);box-shadow:0 3px 10px rgba(20,30,45,.22);font-size:16px;line-height:1;font-weight:900;letter-spacing:-1px;padding-right:1px;opacity:.8;transition:opacity .15s,background .15s,color .15s,border-color .15s;pointer-events:none;user-select:none;-webkit-user-select:none}
+.splitter:hover .splitter-handle,.splitter:focus-visible .splitter-handle,body.resizing .splitter-handle{opacity:1;background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.splitter:focus-visible{outline:none}
+.splitter-handle svg{width:16px;height:16px;flex:none}
+.app.sidebar-collapsed{grid-template-columns:0 16px minmax(0,1fr)}
+.app.sidebar-collapsed .sidebar{visibility:hidden;padding-left:0;padding-right:0;overflow:hidden}
+.app.sidebar-collapsed .splitter-handle{width:24px;height:72px;opacity:1;transform:translate(-34%,-50%)}
+body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
+body.resizing iframe,body.resizing .reader{pointer-events:none}
+/* Narrow panel: one column, so no menu label is ever cut off at the divider */
+.app.sidebar-narrow .nav,.app.sidebar-narrow .theme-grid,.app.sidebar-narrow .seg{grid-template-columns:1fr}
+.app.sidebar-narrow .preset-row{grid-template-columns:1fr}
+.app.sidebar-narrow .brand{font-size:18px}
+.app.sidebar-narrow .brand-logo{width:38px;height:38px}
 .sheet-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sheet-tabs button{border:2px solid transparent;background:var(--chip);color:var(--panel-ink);border-radius:10px 10px 4px 4px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:42px}
 .sheet-tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--paper)}
@@ -262,11 +281,13 @@ button[disabled]{opacity:.48;cursor:not-allowed}
 .tab,.tbtn,.nav button,.theme-btn,.seg button{transition:background .16s,border-color .16s,color .16s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:640px){.combine-opts{grid-template-columns:1fr}.combine-actions .btn{flex-basis:100%}.combine-thumb{width:48px;height:48px}}
-@media(min-width:861px) and (max-width:1180px){.app{grid-template-columns:262px 1fr}.sheet{padding:44px 40px 56px 66px}.doc-title{max-width:24vw}}
+@media(min-width:861px) and (max-width:1180px){.sheet{padding:44px 40px 56px 66px}.doc-title{max-width:24vw}}
 @media(pointer:coarse){button{min-height:44px}.tbtn{min-width:44px;padding:9px 12px}.slider-row input[type="range"]{min-height:44px}}
 @media(max-width:860px){
-.app{grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr}.toolbar{order:1}.tabs{order:2}
-.sidebar{order:3;display:none;max-height:66dvh;border-right:0;border-bottom:1px solid rgba(0,0,0,.15)}.sidebar.open{display:block}
+.app,.app.sidebar-collapsed{grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr}.toolbar{order:1}.tabs{order:2}
+.splitter{display:none}
+.sidebar{order:3;display:none;max-height:66dvh;border-bottom:1px solid rgba(0,0,0,.15)}.sidebar.open{display:block}
+.app.sidebar-collapsed .sidebar{visibility:visible;padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
 .main{order:4;display:contents}.reader{order:5;padding:14px 8px calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .panel-toggle{display:inline-flex}.toolbar{gap:6px;padding:8px 10px}.toolbar .spacer{display:none}
 .doc-title{flex:1 1 110px;max-width:none}.doc-title span{display:none}.page-box{display:contents}.page-box input{width:44px}.zoom-label{min-width:42px}
@@ -383,9 +404,14 @@ $("app").innerHTML=
  '<div id="comfort"></div>'+
  '<h2>Use like an app</h2><button class="open-big" id="installBtn" type="button" hidden>Install on this device</button>'+
  '<p class="hint" id="installHint">On phone or tablet: browser menu → <strong>Add to Home screen</strong>. It opens full-screen like an app; files stay on the device.</p>'+
- '<h2>Shortcuts</h2><p class="keys"><kbd>←</kbd> <kbd>→</kbd> page · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>0</kbd> fit<br><kbd>T</kbd> theme · <kbd>O</kbd> open · <kbd>F</kbd> focus mode</p>'+
+ '<h2>Shortcuts</h2><p class="keys"><kbd>←</kbd> <kbd>→</kbd> page · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>0</kbd> fit<br><kbd>T</kbd> theme · <kbd>O</kbd> open · <kbd>F</kbd> focus mode<br>Drag the line beside the menu to resize it — fully left hides the menu, double-click resets.</p>'+
  '</div></div>'+
 '</aside>'+
+'<div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0" '+
+ 'aria-label="Resize the menu panel. Drag left to hide the menu and expand the document, drag right to widen the menu. Double-click to reset." '+
+ 'aria-valuemin="0" aria-valuemax="720" aria-valuenow="344" '+
+ 'title="Drag to resize · drag fully left to hide the menu · double-click to reset">'+
+ '<span class="splitter-handle" id="splitterHandle" aria-hidden="true">‹›</span></div>'+
 '<div class="main"><div class="toolbar">'+
  '<button class="tbtn back-btn" id="backBtn" type="button" hidden aria-label="Back to the previous screen" title="Back to the previous screen">'+
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'+
@@ -412,7 +438,8 @@ var navEl=$("nav");
 NAV.forEach(function(n){
  var b=document.createElement("button");b.type="button";b.dataset.view=n[0];
  b.setAttribute("aria-pressed",n[0]==="home"?"true":"false");
- b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+n[2]+'"/></svg>'+n[1];
+ b.title=n[1];
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+n[2]+'"/></svg><span class="nav-label">'+n[1]+'</span>';
  b.addEventListener("click",function(){showView(n[0])});navEl.appendChild(b);
 });
 function setExpander(panel,open){
@@ -428,6 +455,93 @@ function setOptionsOpen(open,save){
 }
 $("optionsToggle").addEventListener("click",function(){
  setOptionsOpen(!$("optionsPanel").classList.contains("open"),true)});
+
+/* ---------- Resizable menu panel ----------
+   Drag the divider between the menu and the document: left shrinks the
+   menu (fully left hides it, so the document takes the whole width and
+   only the edge handle remains), right widens it so every label fits.
+   Tap the handle to bring a hidden menu back; double-click resets. */
+var SIDE_DEFAULT=344,SIDE_MIN=190,SIDE_COLLAPSE=150;
+var sideW=(typeof prefs.sidebarW==="number"&&prefs.sidebarW>=SIDE_MIN)?prefs.sidebarW:SIDE_DEFAULT;
+var sideCollapsed=!!prefs.sidebarCollapsed;
+function sideMax(){return Math.max(320,Math.min(720,window.innerWidth-332))}
+function applySidebar(save){
+ var eff=Math.round(Math.max(SIDE_MIN,Math.min(sideMax(),sideW)));
+ var app=$("app"),sp=$("splitter");
+ app.classList.toggle("sidebar-collapsed",sideCollapsed);
+ app.classList.toggle("sidebar-narrow",!sideCollapsed&&eff<334);
+ root.style.setProperty("--sidebar-w",eff+"px");
+ sp.setAttribute("aria-valuenow",sideCollapsed?0:eff);
+ sp.setAttribute("aria-valuemax",sideMax());
+ $("splitterHandle").innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+  (sideCollapsed?'<path d="M6 5l5 5-5 5"/><path d="M12 5l5 5-5 5"/>'
+   :'<path d="M10 5 5 10l5 5"/><path d="M14 5l5 5-5 5"/>')+'</svg>';
+ sp.title=sideCollapsed?"Show the menu — tap, or drag right"
+  :"Drag to resize · drag fully left to hide the menu · double-click to reset";
+ if(save){prefs.sidebarW=Math.round(sideW);prefs.sidebarCollapsed=sideCollapsed;savePrefs()}
+}
+var sideRaf=null;
+function sideRelayout(final){
+ if(state.kind!=="pdf")return;
+ if(final){refreshPdfLayout();return}
+ if(sideRaf)return;
+ sideRaf=requestAnimationFrame(function(){sideRaf=null;
+  state.wrappers.forEach(function(w){if(w)sizeWrapper(w)})});
+}
+var sideDrag=null;
+$("splitter").addEventListener("pointerdown",function(e){
+ if(window.innerWidth<=860||(e.pointerType==="mouse"&&e.button!==0))return;
+ e.preventDefault();this.focus();
+ sideDrag={id:e.pointerId,startX:e.clientX,startW:sideCollapsed?0:sideW,
+  lastW:sideW,moved:false,wasCollapsed:sideCollapsed};
+ try{this.setPointerCapture(e.pointerId)}catch(err){}
+ document.body.classList.add("resizing");
+});
+$("splitter").addEventListener("pointermove",function(e){
+ if(!sideDrag||e.pointerId!==sideDrag.id)return;
+ var dx=e.clientX-sideDrag.startX;
+ if(Math.abs(dx)>3)sideDrag.moved=true;
+ if(sideDrag.wasCollapsed){
+  if(dx<36){sideCollapsed=true}
+  else{sideCollapsed=false;sideW=Math.max(SIDE_MIN,Math.min(sideMax(),dx));sideDrag.lastW=sideW}
+ }else{
+  var raw=sideDrag.startW+dx;
+  if(raw<SIDE_COLLAPSE){if(!sideCollapsed)sideDrag.lastW=sideW;sideCollapsed=true}
+  else{sideCollapsed=false;sideW=Math.max(SIDE_MIN,Math.min(sideMax(),raw));sideDrag.lastW=sideW}
+ }
+ applySidebar(false);sideRelayout(false);
+});
+function endSideDrag(e){
+ if(!sideDrag||(e&&e.pointerId!==sideDrag.id))return;
+ var drag=sideDrag;sideDrag=null;
+ document.body.classList.remove("resizing");
+ if(!drag.moved&&drag.wasCollapsed){sideCollapsed=false;sideW=drag.lastW||SIDE_DEFAULT}
+ applySidebar(true);sideRelayout(true);
+ if(drag.moved&&sideCollapsed&&!drag.wasCollapsed)
+  toast("Menu hidden — tap the edge handle or drag it right to bring it back.");
+}
+$("splitter").addEventListener("pointerup",endSideDrag);
+$("splitter").addEventListener("pointercancel",endSideDrag);
+$("splitter").addEventListener("dblclick",function(e){
+ e.preventDefault();sideCollapsed=false;sideW=SIDE_DEFAULT;
+ delete prefs.sidebarW;delete prefs.sidebarCollapsed;savePrefs();
+ applySidebar(false);sideRelayout(true);toast("Menu width reset.")});
+$("splitter").addEventListener("keydown",function(e){
+ var handled=true;
+ if(e.key==="ArrowLeft"){
+  if(sideCollapsed)handled=false;
+  else if(sideW<=SIDE_MIN+4)sideCollapsed=true;
+  else sideW-=24;
+ }else if(e.key==="ArrowRight"){
+  if(sideCollapsed)sideCollapsed=false;else sideW+=24;
+ }else if(e.key==="Home")sideCollapsed=true;
+ else if(e.key==="End"){sideCollapsed=false;sideW=sideMax()}
+ else if(e.key==="Enter"||e.key===" ")sideCollapsed=!sideCollapsed;
+ else handled=false;
+ if(handled){e.preventDefault();e.stopPropagation();applySidebar(true);sideRelayout(true)}
+});
+window.addEventListener("resize",function(){applySidebar(false)});
+applySidebar(false);
 function setNav(view){Array.prototype.forEach.call(navEl.children,function(b){b.setAttribute("aria-pressed",b.dataset.view===view?"true":"false")})}
 function setDocInfo(name,meta){$("docName").textContent=name;$("docMeta").textContent=meta;state.docName=name}
 function updateToolbar(){
