@@ -750,6 +750,38 @@ input[type="range"]{accent-color:var(--accent)}
 .card .pic-ico,.options-toggle .pic-ico,.sub-toggle .pic-ico,.format-badge .pic-ico{display:inline-grid}
 .card .card-text>span{display:block;font-size:13px;color:var(--muted);line-height:1.5}
 .media-error .file-ico{width:46px;height:54px;margin:0 auto 14px;display:block}
+
+/* ============ No blue selection block on app chrome ============
+   File rows, sidebar, rail, top bar and buttons behave like a real
+   office app (WPS): dragging or clicking them never paints the
+   browser's solid-blue text-selection block over names and labels.
+   Text stays selectable where it belongs — inside documents,
+   editors and form fields — and even there the highlight is a
+   soft tint that keeps the text colour, never solid blue. */
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent);color:inherit}
+::-moz-selection{background:color-mix(in srgb,var(--accent) 26%,transparent);color:inherit}
+.rail,.sidebar,.toolbar,.tabs,.splitter,.brand,.doc-title,.ws-head,
+.ft-head,.ft-group,.ft-row,.file-row,.combine-row,.card,.action-row,
+.type-legend,.side-types,.options-toggle,.sub-toggle,.tab,.toast,
+.drop-overlay,.page-chip,.format-badge,button{
+ -webkit-user-select:none;user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable="true"],.rich-editor,.code-area,
+.sheet:not(.workspace),.nb-code,.nb-out,.grid-scroll td{
+ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Rows: plain names, a light hover tint, and a very light blue tint
+   for the pressed/selected row — normal dark (or light, in the black
+   theme) text throughout, exactly like WPS. Never blue behind text. */
+.ft-row,.file-row{border-radius:6px}
+.ft-row:hover,.file-row:hover{background:var(--hover)}
+.ft-row:active,.ft-row.selected,.ft-row[aria-selected="true"],
+.file-row:active,.combine-row:active{background:var(--selected)}
+.ft-row:focus-visible{background:var(--selected);outline:2px solid
+ color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:-2px}
+.ft-name,.ft-text,.ft-name strong,.ft-name small,.ft-src,.ft-date,
+.ft-size,.ft-local,.file-row strong,.file-row small{background:transparent}
+.ft-name strong,.file-row strong{color:var(--heading)}
+.ft-name small,.ft-src,.ft-date,.ft-size,.file-row small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -781,6 +813,14 @@ var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},3600)}
 function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast("Downloading "+name)}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("uniview."+k)||"null");localStorage.setItem("uniview."+k,JSON.stringify(v))}catch(e){return null}}
+/* Clicking a file row clears any text selection left over from
+   elsewhere, so names never sit under a blue selection block.
+   (Rows themselves are user-select:none in CSS; document and
+   editor text remains selectable as normal.) */
+function clearTextSelection(){try{var s=window.getSelection();if(s)s.removeAllRanges()}catch(e){}}
+document.addEventListener("click",function(e){
+ if(e.target&&e.target.closest&&e.target.closest(".ft-row,.file-row,.combine-row"))clearTextSelection();
+});
 
 /* ---------- Format detection ---------- */
 var KINDS={
@@ -1771,6 +1811,7 @@ function fileTable(entries,grouped){
   }
   row.appendChild(actions);
   function open(){
+   clearTextSelection();
    if(r.entry)openEntry(r.entry);
    else{toast("Choose “"+r.name+"” again to reopen it — file contents are never stored.");pickFile()}
   }
