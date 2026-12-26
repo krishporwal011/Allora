@@ -16,6 +16,7 @@ Allora is an eye-friendly universal file opener and document workspace that runs
 
 - Clean and simple first screen: open a file, combine files into one PDF, and recent files. Everything else stays hidden behind a down-arrow "Show all options", with eye-comfort sliders in one tidy expandable panel.
 - Attach multiple PDFs to combine them into one downloadable PDF, attach multiple images to convert them into one PDF, or mix PDFs and images, reorder them, then download or open the result.
+- Compress for easy attaching: choose No compression, Balanced, or Smallest size inside Combine, or use **Compress a PDF or image** for a single PDF/image (or several, with a ZIP download). Allora shows before → after size and % saved. Balanced keeps PDF text selectable; Small/Smallest rebuild PDF pages as compressed pictures, with a clear warning.
 - Opens with a Mi-tablet-style dotted notebook-copy page, grain texture, and black, white, sepia, and other eye-comfort themes.
 - Smooth document open/close animations and read-aloud with Smoothest, Female, and Male voice modes using your device's real voices.
 - PDF reading and tools, Word/text editing, editable spreadsheets, presentation viewing, code editing, read-only Jupyter notebooks, images, audio/video, ZIP, EPUB, and more where the browser genuinely supports them.

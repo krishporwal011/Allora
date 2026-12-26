@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Allora — open PDF, Word, Excel, PowerPoint, code, notebooks, images, media, archives and ebooks on a dotted notebook-copy page that is gentle on the eyes. Attach multiple PDFs or images and combine them into one downloadable PDF. Files stay on your device.">
+<meta name="description" content="Allora — open PDF, Word, Excel, PowerPoint, code, notebooks, images, media, archives and ebooks on a dotted notebook-copy page that is gentle on the eyes. Combine multiple PDFs or images into one PDF, or compress a PDF or image to a smaller size for attaching elsewhere. Files stay on your device.">
 <meta name="theme-color" content="#040826">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -188,6 +188,18 @@ mark.hl{background:rgba(255,214,90,.75);color:inherit;border-radius:3px;padding:
 .combine-opts label{font-size:13px;font-weight:700;display:block}.combine-opts .field{margin-top:6px}
 .combine-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.combine-actions .btn{flex:1 1 210px}
 .combine-status{min-height:24px;margin-top:12px;font-weight:700}
+.compress-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.compress-levels button{border:2px solid transparent;background:var(--chip);color:var(--panel-ink);border-radius:12px;padding:11px 8px;font-size:14px;font-weight:750;min-height:58px;text-align:center}
+.compress-levels button small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:3px}
+.compress-levels button[aria-pressed="true"]{border-color:var(--accent);background:var(--paper)}
+.compress-warn{border:1px solid rgba(183,121,31,.55);border-radius:12px;padding:11px 14px;margin:12px 0 2px;font-size:13.5px;line-height:1.55}
+.compress-result{border:1px solid rgba(127,140,160,.4);border-radius:14px;padding:15px 16px;margin:12px 0}
+.compress-result strong{font-size:15.5px;word-break:break-word}
+.compress-sizes{font-size:16px;font-weight:750;margin:7px 0 2px;font-variant-numeric:tabular-nums}
+.compress-sizes .arrow{color:var(--muted);font-weight:600}
+.saved-badge{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#2e7d46;color:#fff;margin-left:8px;vertical-align:2px}
+.saved-badge.larger{background:#b7791f}
+@media(max-width:640px){.compress-levels{grid-template-columns:1fr}.compress-levels button{min-height:50px}}
 button[disabled]{opacity:.48;cursor:not-allowed}
 .options-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:12px 4px;border:0;border-top:1px solid rgba(127,140,160,.3);background:transparent;color:var(--panel-ink);font-size:14.5px;font-weight:700;min-height:48px;text-align:left}
 .options-toggle .chev{flex:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;background:var(--chip);font-size:15px;transition:transform .3s ease}
@@ -275,6 +287,7 @@ html[data-texture="notebook"] .page-wrap::before,html[data-texture="notebook-gra
 <input type="file" id="fileInput" multiple hidden>
 <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
 <input type="file" id="combineInput" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.svg,.avif" multiple hidden>
+<input type="file" id="compressInput" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.svg,.avif" multiple hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -343,7 +356,8 @@ var NAV=[["home","Home","M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5"],["files","All File
 ["docs","Documents","M6 2h9l5 5v15H6zM9 12h8M9 16h8"],["sheets","Spreadsheets","M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16"],
 ["slides","Presentations","M3 4h18v12H3zM12 16v4M8 21h8"],["code","Code Editor","m8 8-4 4 4 4M16 8l4 4-4 4"],
 ["images","Images","M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"],["media","Media Player","M6 4l14 8-14 8z"],
-["converter","Converter","M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"],["combine","Combine to PDF","M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"],["assistant","Study Assistant","M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"],
+["converter","Converter","M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"],["combine","Combine to PDF","M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"],
+["compress","Compress size","M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5M3 8l6 6M21 8l-6 6M3 16l6-6M21 16l-6-6"],["assistant","Study Assistant","M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"],
 ["scanner","Scanner","M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"],
 ["favorites","Favorites","m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"],
 ["recent","Recent","M12 21a9 9 0 1 1 9-9M12 7v5l3 3"],["create","Create New","M12 5v14M5 12h14"],
@@ -358,7 +372,8 @@ $("app").innerHTML=
  '<span>Allora<small>Open, read and combine files</small></span></button>'+
  '<button class="open-big" id="openBtnSide" type="button">Open a file</button>'+
  '<button class="ghost-btn" id="combineBtnSide" type="button">Combine files into one PDF</button>'+
- '<p class="hint">Attach multiple PDFs or images and download one PDF. Files stay on this device — nothing is uploaded.</p>'+
+ '<button class="ghost-btn" id="compressBtnSide" type="button">Compress a PDF or image</button>'+
+ '<p class="hint">Combine many files into one PDF, or make a PDF/image smaller for email, WhatsApp or forms. Files stay on this device — nothing is uploaded.</p>'+
  '<div id="sideTools"></div>'+
  '<button class="options-toggle" id="optionsToggle" type="button" aria-expanded="false" aria-controls="optionsPanel"><span id="optionsLabel">Show all options</span><span class="chev" aria-hidden="true">⌄</span></button>'+
  '<div class="expander" id="optionsPanel"><div class="expander-inner">'+
@@ -966,6 +981,7 @@ function showView(view){
  if(view==="recent")return viewMeta("Recent","Recently opened on this device. Only names, sizes and dates are remembered — never contents.",recentMeta);
  if(view==="converter")return viewConverter();
  if(view==="combine")return viewCombine();
+ if(view==="compress")return viewCompress();
  if(view==="assistant")return viewAssistant();
  if(view==="scanner")return viewScanner();
  if(view==="create")return viewCreate();
@@ -1006,8 +1022,11 @@ function viewHome(){
  box.appendChild(actionRow("M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15l3-3 3 3",
   "Open a file","Choose a PDF, document, spreadsheet, photo or other file",true,pickFile));
  box.appendChild(actionRow("M12 3 3 8l9 5 9-5zM3 13l9 5 9-5",
-  "Combine files into one PDF","Attach multiple PDFs or multiple images — download one PDF",false,
+  "Combine files into one PDF","Attach multiple PDFs or multiple images — download one PDF, with compression if you want it smaller",false,
   function(){showView("combine")}));
+ box.appendChild(actionRow("M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5",
+  "Compress a PDF or image","Make one file smaller so it is easy to attach in email, WhatsApp or a form",false,
+  function(){showView("compress")}));
  if(state.files.length){
   var open=document.createElement("p");open.className="note";open.style.marginTop="14px";
   open.innerHTML=state.files.length+" file"+(state.files.length===1?" is":"s are")+" open in this tab. ";
@@ -1128,6 +1147,8 @@ function viewConverter(){
  [["Multiple PDFs → one PDF","Attach many PDFs, reorder them, download one combined PDF",function(){showView("combine")}],
   ["Multiple images → one PDF","Attach many photos/images — one page each, in your order",function(){showView("combine")}],
   ["PDFs + images → one PDF","Mix them together in any order, then download the whole PDF",function(){showView("combine")}],
+  ["Compress a PDF","Make one PDF smaller for attaching — balanced keeps the text selectable",function(){showView("compress")}],
+  ["Compress an image","Shrink a photo/image to a smaller JPG or WebP",function(){showView("compress")}],
   ["Image → PNG / JPG / WebP","Any image the browser can open",function(){convertPick("image")}],
   ["Image → PDF","Photo or scan becomes a PDF page",function(){convertPick("image-pdf")}],
   ["PDF page → JPG","Current page of the open PDF, high quality",function(){pdfPageToJpg()}],
@@ -1177,7 +1198,7 @@ function textToPdf(text,name){
    one PDF: PDF pages keep their original size, each image gets its own page.
    Everything is built locally with pdf-lib — nothing is uploaded. */
 var combineQueue=[],combineSeq=1,combineBusy=false,combineStatus="";
-var combineOpts={name:"Combined",layout:"auto",quality:"balanced",margin:true};
+var combineOpts={name:"Combined",layout:"auto",compress:"balanced",margin:true};
 function entryAsFile(entry){
  return entry.name===entry.file.name?entry.file:new File([entry.file],entry.name,{type:entry.file.type});
 }
@@ -1237,7 +1258,7 @@ function viewCombine(){
  clearSideTools();state.text="";
  var box=document.createElement("div");
  box.appendChild(docHead("Combine to PDF","Attach multiple files → one PDF",
-  "Attach many PDFs and they combine into a single PDF. Attach many images and they become a single PDF — one page per image — ready to download. You can even mix PDFs and images, add more in batches, and reorder everything before combining.",false));
+  "Attach many PDFs and they combine into a single PDF. Attach many images and they become a single PDF — one page per image — ready to download. You can even mix PDFs and images, add more in batches, reorder everything, and compress the result so it is easy to attach elsewhere.",false));
  var drop=document.createElement("div");drop.className="combine-drop";drop.id="combineDrop";
  drop.innerHTML="<strong>Attach PDFs and/or images</strong>"+
   "<p class='note'>Select several files at once (Ctrl / Cmd-click, or long-press on phone), or drag &amp; drop them here. Files stay on this device.</p>";
@@ -1263,14 +1284,13 @@ function viewCombine(){
    '<option value="portrait">A4 portrait (every image)</option>'+
    '<option value="landscape">A4 landscape (every image)</option>'+
    '<option value="letter">Letter — follows each image</option></select></label>'+
-  '<label>Image quality<select class="field" id="combineQuality">'+
-   '<option value="balanced">Balanced (recommended)</option>'+
-   '<option value="high">High quality (larger PDF)</option>'+
-   '<option value="smaller">Smaller PDF</option></select></label>'+
+  '<label>File size / compression<select class="field" id="combineCompress">'+
+   '<option value="balanced">Balanced compression (recommended)</option>'+
+   '<option value="none">No compression — original quality (largest)</option>'+
+   '<option value="smallest">Smallest size — for email / WhatsApp / forms</option></select></label>'+
   '<label class="check-row" style="align-self:end"><input type="checkbox" id="combineMargin" aria-label="White margin around images"> White margin around images</label>';
  box.appendChild(opts);
- var note=document.createElement("p");note.className="note";
- note.textContent="PDF pages keep their original size and order. Each image is fitted whole onto its page (never cropped). HEIC/TIFF photos and password-protected PDFs can't be combined until converted/unlocked.";
+ var note=document.createElement("p");note.className="note";note.id="combineNote";
  box.appendChild(note);
  var actions=document.createElement("div");actions.className="combine-actions";
  var dl=document.createElement("button");dl.type="button";dl.className="btn";dl.id="combineDownload";
@@ -1291,11 +1311,22 @@ function viewCombine(){
  nameEl.addEventListener("input",function(){combineOpts.name=this.value});
  var layoutEl=$("combineLayout");layoutEl.value=combineOpts.layout;
  layoutEl.addEventListener("change",function(){combineOpts.layout=this.value});
- var qualityEl=$("combineQuality");qualityEl.value=combineOpts.quality;
- qualityEl.addEventListener("change",function(){combineOpts.quality=this.value});
+ var compressEl=$("combineCompress");compressEl.value=combineOpts.compress;
+ compressEl.addEventListener("change",function(){combineOpts.compress=this.value;updateCombineNote()});
+ updateCombineNote();
  var marginEl=$("combineMargin");marginEl.checked=combineOpts.margin;
  marginEl.addEventListener("change",function(){combineOpts.margin=this.checked});
  drawCombine();
+}
+function updateCombineNote(){
+ var note=$("combineNote");if(!note)return;
+ var base="PDF pages keep their original size and order. Each image is fitted whole onto its page (never cropped). HEIC/TIFF photos and password-protected PDFs can't be combined until converted/unlocked. ";
+ if(combineOpts.compress==="none")
+  note.textContent=base+"No compression: images are kept near original quality, so the PDF will be at its largest.";
+ else if(combineOpts.compress==="smallest")
+  note.textContent=base+"Smallest size: images are shrunk more, and PDF pages are rebuilt as compressed pictures — much smaller for attaching, but selectable text and links in those PDF pages are lost.";
+ else
+  note.textContent=base+"Balanced: images are resized and re-encoded and the PDF is saved compactly, while PDF text stays selectable.";
 }
 function drawCombine(){
  var list=$("combineList");if(!list)return;
@@ -1306,8 +1337,9 @@ function drawCombine(){
   var parts=[];
   if(c.pdfs)parts.push(c.pdfs+" PDF"+(c.pdfs===1?"":"s")+(c.known?" ("+c.pdfPages+" page"+(c.pdfPages===1?"":"s")+")":" (counting pages…)"));
   if(c.imgs)parts.push(c.imgs+" image"+(c.imgs===1?"":"s")+" ("+c.imgs+" page"+(c.imgs===1?"":"s")+")");
+  var attachedTotal=combineQueue.reduce(function(a,e){return a+e.size},0);
   summary.textContent=parts.join(" + ")+(c.total!=null?"  →  one PDF of "+c.total+" page"+(c.total===1?"":"s")+".":"  →  one combined PDF.")+
-   " Order below is the page order — use ↑ ↓ to rearrange.";
+   " Attached files total "+fmtSize(attachedTotal)+" — the exact output size is shown after combining. Order below is the page order — use ↑ ↓ to rearrange.";
  }
  list.innerHTML="";
  combineQueue.forEach(function(entry,i){
@@ -1384,10 +1416,135 @@ function decodeImageToJpeg(file,maxDim,quality){
  }
  return viaImg();
 }
+/* ---------- Compression (genuine, on-device) ----------
+   Images: resize on a canvas + JPEG/WebP/PNG re-encode.
+   PDF "balanced": pdf-lib re-save with object streams (text/links kept;
+   embedded images are NOT recompressed, so some PDFs barely shrink).
+   PDF "small/smallest": pages rendered to compressed JPEG pictures —
+   much smaller, but selectable text and links are lost. Said plainly in UI. */
+var COMPRESS_LEVELS={
+ balanced:{imgMax:2200,imgQ:0.84,pdfMode:"optimize",dpi:0,pdfQ:0.84},
+ small:{imgMax:1600,imgQ:0.74,pdfMode:"raster",dpi:150,pdfQ:0.74},
+ smallest:{imgMax:1100,imgQ:0.62,pdfMode:"raster",dpi:110,pdfQ:0.60}
+};
+var COMBINE_PRESETS={
+ none:{imgMax:4000,imgQ:0.95,pdfMode:"copy",dpi:0,pdfQ:0.95},
+ balanced:{imgMax:2200,imgQ:0.84,pdfMode:"copy",dpi:0,pdfQ:0.84},
+ smallest:{imgMax:1300,imgQ:0.68,pdfMode:"raster",dpi:130,pdfQ:0.68}
+};
+function savedText(before,after){
+ if(after<before)return Math.round((1-after/before)*100)+"% smaller";
+ if(after>before)return Math.round((after/before-1)*100)+"% larger";
+ return "same size";
+}
+function decodeImageToBlob(file,maxDim,quality,type){
+ function draw(source,w,h,cleanup){
+  return new Promise(function(resolve,reject){
+   if(!w||!h){cleanup();reject(new Error("no size"));return}
+   var scale=Math.min(1,maxDim/Math.max(w,h));
+   var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+   var canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;
+   var ctx=canvas.getContext("2d");
+   if(type!=="image/png"){ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch)}
+   try{ctx.drawImage(source,0,0,cw,ch)}catch(e){cleanup();reject(e);return}
+   cleanup();
+   canvas.toBlob(function(blob){
+    if(!blob){reject(new Error("could not encode"));return}
+    resolve({blob:blob,width:cw,height:ch,origWidth:w,origHeight:h});
+   },type,quality);
+  });
+ }
+ function viaImg(){
+  return new Promise(function(resolve,reject){
+   var url=URL.createObjectURL(file),img=new Image();
+   img.onload=function(){draw(img,img.naturalWidth,img.naturalHeight,function(){URL.revokeObjectURL(url)}).then(resolve,reject)};
+   img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("could not decode"))};
+   img.src=url;
+  });
+ }
+ if(window.createImageBitmap&&extOf(file.name)!=="svg"){
+  return createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+   return draw(bmp,bmp.width,bmp.height,function(){if(bmp.close)bmp.close()});
+  }).catch(function(){return viaImg()});
+ }
+ return viaImg();
+}
+/* Render every page of a PDF file as a compressed JPEG picture and append
+   those pages to an existing pdf-lib document. Page size (points) is kept. */
+function appendRasterPdf(doc,file,preset,onPage){
+ if(!window.pdfjsLib)return Promise.reject(new Error("PDF reader engine still loading — check your connection and try again."));
+ return file.arrayBuffer().then(function(buf){
+  return pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+ }).then(function(pdf){
+  var chain=Promise.resolve(),total=pdf.numPages;
+  for(var n=1;n<=total;n++)(function(pageNum){
+   chain=chain.then(function(){
+    if(onPage)onPage(pageNum,total);
+    return pdf.getPage(pageNum).then(function(page){
+     var base=page.getViewport({scale:1});
+     var scale=preset.dpi/72;
+     var maxW=2400;
+     if(base.width*scale>maxW)scale=maxW/base.width;
+     var vp=page.getViewport({scale:scale});
+     var canvas=document.createElement("canvas");
+     canvas.width=Math.max(1,Math.floor(vp.width));
+     canvas.height=Math.max(1,Math.floor(vp.height));
+     var ctx=canvas.getContext("2d");
+     ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+     return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+      return new Promise(function(resolve,reject){
+       canvas.toBlob(function(blob){
+        if(!blob){reject(new Error("could not encode page "+pageNum));return}
+        blob.arrayBuffer().then(function(bytes){
+         doc.embedJpg(new Uint8Array(bytes)).then(function(jpg){
+          var p=doc.addPage([base.width,base.height]);
+          p.drawImage(jpg,{x:0,y:0,width:base.width,height:base.height});
+          if(page.cleanup)page.cleanup();
+          resolve();
+         },reject);
+        },reject);
+       },"image/jpeg",preset.pdfQ);
+      });
+     });
+    });
+   });
+  })(n);
+  return chain.then(function(){
+   var pages=total;
+   if(pdf.destroy)pdf.destroy();
+   return pages;
+  }).catch(function(err){
+   if(pdf.destroy)pdf.destroy();
+   throw err;
+  });
+ });
+}
+function optimizePdfBlob(file){
+ if(!window.PDFLib)return Promise.reject(new Error("PDF engine still loading — check your connection and try again."));
+ return file.arrayBuffer()
+  .then(function(buf){return PDFLib.PDFDocument.load(buf)})
+  .then(function(doc){
+   try{doc.setCreator("Allora");doc.setProducer("Allora")}catch(e){}
+   return doc.save({useObjectStreams:true}).then(function(bytes){
+    return{blob:new Blob([bytes],{type:"application/pdf"}),pages:doc.getPageCount()};
+   });
+  });
+}
+function rasterPdfBlob(file,preset,onPage){
+ if(!window.PDFLib)return Promise.reject(new Error("PDF engine still loading — check your connection and try again."));
+ return PDFLib.PDFDocument.create().then(function(doc){
+  doc.setTitle(baseName(file.name));doc.setCreator("Allora");doc.setProducer("Allora");
+  return appendRasterPdf(doc,file,preset,onPage).then(function(pages){
+   return doc.save({useObjectStreams:true}).then(function(bytes){
+    return{blob:new Blob([bytes],{type:"application/pdf"}),pages:pages};
+   });
+  });
+ });
+}
 function buildCombinedPdf(){
  if(!window.PDFLib)return Promise.reject(new Error("PDF engine still loading — check your connection and try again."));
  if(!combineQueue.length)return Promise.reject(new Error("Attach at least one PDF or image first."));
- var quality={high:{max:3200,q:0.92},balanced:{max:2200,q:0.86},smaller:{max:1400,q:0.78}}[combineOpts.quality]||{max:2200,q:0.86};
+ var preset=COMBINE_PRESETS[combineOpts.compress]||COMBINE_PRESETS.balanced;
  var queue=combineQueue.slice();
  return PDFLib.PDFDocument.create().then(function(doc){
   doc.setTitle(combineOutputName().replace(/\.pdf$/i,""));
@@ -1397,13 +1554,18 @@ function buildCombinedPdf(){
    chain=chain.then(function(){
     setCombineStatus("Combining "+(i+1)+" of "+queue.length+": "+entry.name+"…");
     if(entry.kind==="pdf"){
+     if(preset.pdfMode==="raster"){
+      return appendRasterPdf(doc,entry.file,preset,function(p,total){
+       setCombineStatus("Compressing "+entry.name+" — page "+p+" of "+total+"…");
+      }).catch(function(){throw new Error(entry.name+" couldn't be compressed — it may be password-protected or damaged. Remove it, or choose Balanced compression, and try again.")});
+     }
      return entry.file.arrayBuffer()
       .then(function(buf){return PDFLib.PDFDocument.load(buf)})
       .then(function(src){return doc.copyPages(src,src.getPageIndices())})
       .then(function(pages){pages.forEach(function(p){doc.addPage(p)})})
       .catch(function(){throw new Error(entry.name+" couldn't be combined — it may be password-protected or damaged. Remove it and try again.")});
     }
-    return decodeImageToJpeg(entry.file,quality.max,quality.q)
+    return decodeImageToJpeg(entry.file,preset.imgMax,preset.imgQ)
      .then(function(im){return doc.embedJpg(im.bytes).then(function(jpg){
       var pw=595.28,ph=841.89; /* A4 */
       if(combineOpts.layout==="letter"){pw=612;ph=792}
@@ -1421,7 +1583,7 @@ function buildCombinedPdf(){
   });
   return chain.then(function(){
    setCombineStatus("Finishing your PDF…");
-   return doc.save().then(function(bytes){
+   return doc.save({useObjectStreams:combineOpts.compress!=="none"}).then(function(bytes){
     return{blob:new Blob([bytes],{type:"application/pdf"}),pages:doc.getPageCount()};
    });
   });
@@ -1431,11 +1593,15 @@ function runCombine(action){
  if(combineBusy||!combineQueue.length)return;
  combineBusy=true;drawCombine();
  setCombineStatus("Starting…");
+ var attachedTotal=combineQueue.reduce(function(a,e){return a+e.size},0);
  buildCombinedPdf().then(function(result){
   var name=combineOutputName();
   combineBusy=false;
-  setCombineStatus("Done — "+result.pages+" page"+(result.pages===1?"":"s")+", "+fmtSize(result.blob.size)+". "+
-   (action==="open"?"Opening it in Allora…":"Your combined PDF is downloading. You can reorder and combine again, or attach more files."));
+  setCombineStatus("Done — "+result.pages+" page"+(result.pages===1?"":"s")+", "+fmtSize(result.blob.size)+
+   " (attached files totalled "+fmtSize(attachedTotal)+" — "+savedText(attachedTotal,result.blob.size)+"). "+
+   (result.blob.size>=attachedTotal&&combineOpts.compress!=="smallest"
+    ?"Try “Smallest size” compression if you need it smaller for attaching. ":"")+
+   (action==="open"?"Opening it in Allora…":"Your combined PDF is downloading. You can reorder, change compression, and combine again, or attach more files."));
   drawCombine();
   if(action==="open"){
    openEntry(addOne(new File([result.blob],name,{type:"application/pdf"})));
@@ -1454,6 +1620,309 @@ $("combineInput").addEventListener("change",function(){
 });
 $("combineBtnSide").addEventListener("click",function(){showView("combine")});
 $("combineBtnTop").addEventListener("click",function(){showView("combine")});
+
+/* ---------- Compress a single PDF or image (or several, one by one) ---------- */
+var compressQueue=[],compressSeq=1,compressBusy=false,compressStatus="";
+var compressLevel="balanced",compressFormat="jpg",compressResults=[];
+function pickCompressFiles(){var el=$("compressInput");el.value="";el.click()}
+function addCompressFiles(fileList){
+ var files=Array.prototype.slice.call(fileList||[]),added=0,rejected=[];
+ files.forEach(function(file){
+  var kind=kindOf(file);
+  if(kind!=="pdf"&&kind!=="image"){rejected.push(file.name);return}
+  if(compressQueue.some(function(e){return e.key===combineKey(file)}))return;
+  compressQueue.push({id:compressSeq++,key:combineKey(file),file:file,name:file.name,
+   size:file.size,kind:kind,pages:null,inspecting:false,error:"",
+   url:kind==="image"?URL.createObjectURL(file):""});
+  added++;
+ });
+ if(rejected.length)toast("Only PDFs and images can be compressed here — skipped: "+rejected.slice(0,3).join(", ")+(rejected.length>3?"…":""));
+ if(added){compressResults=[];compressStatus=""}
+ return added;
+}
+function seedCompress(files,openView){
+ addCompressFiles(files);
+ if(openView)showView("compress");else drawCompress();
+}
+function removeCompress(id){
+ var e=compressQueue.filter(function(x){return x.id===id})[0];
+ if(e&&e.url)URL.revokeObjectURL(e.url);
+ compressQueue=compressQueue.filter(function(x){return x.id!==id});
+ compressResults=[];compressStatus="";drawCompress();
+}
+function clearCompress(){
+ compressQueue.forEach(function(e){if(e.url)URL.revokeObjectURL(e.url)});
+ compressQueue=[];compressResults=[];compressStatus="";drawCompress();
+ toast("Compress list cleared.");
+}
+function inspectCompressPdf(entry){
+ if(entry.kind!=="pdf"||entry.pages!=null||entry.error||entry.inspecting||!window.PDFLib)return;
+ entry.inspecting=true;
+ entry.file.arrayBuffer().then(function(buf){return PDFLib.PDFDocument.load(buf)})
+ .then(function(doc){entry.pages=doc.getPageCount();entry.inspecting=false;drawCompress()})
+ .catch(function(){entry.error="couldn't read — may be password-protected or damaged";entry.inspecting=false;drawCompress()});
+}
+function viewCompress(){
+ clearSideTools();state.text="";
+ var box=document.createElement("div");
+ box.appendChild(docHead("Compress size","Make a PDF or image smaller",
+  "Attach a single PDF or a single image, pick how small you want it, see the before → after size, then download it for email, WhatsApp or a form. You can attach several and each is compressed separately. Everything happens on this device — nothing is uploaded, and no exact target size is promised.",false));
+ var drop=document.createElement("div");drop.className="combine-drop";drop.id="compressDrop";
+ drop.innerHTML="<strong>Attach a PDF or image</strong>"+
+  "<p class='note'>One file is enough. Several also works — each one is compressed on its own. Or drag &amp; drop files here.</p>";
+ var attach=document.createElement("button");attach.type="button";attach.className="btn";attach.id="compressAttach";
+ attach.textContent="Attach a PDF or image";
+ attach.addEventListener("click",pickCompressFiles);
+ drop.appendChild(attach);
+ ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){
+  e.preventDefault();e.stopPropagation();drop.classList.add("drag")})});
+ ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){
+  e.preventDefault();e.stopPropagation();drop.classList.remove("drag")})});
+ drop.addEventListener("drop",function(e){
+  if(e.dataTransfer&&e.dataTransfer.files.length){addCompressFiles(e.dataTransfer.files);drawCompress()}});
+ box.appendChild(drop);
+ var summary=document.createElement("div");summary.className="combine-summary";summary.id="compressSummary";
+ summary.setAttribute("role","status");box.appendChild(summary);
+ var list=document.createElement("div");list.id="compressList";box.appendChild(list);
+ var levels=document.createElement("div");levels.className="compress-levels";levels.id="compressLevels";
+ levels.setAttribute("role","group");levels.setAttribute("aria-label","Compression level");
+ levels.innerHTML=
+  '<button type="button" data-level="balanced">Balanced<small>Recommended · PDF text stays selectable</small></button>'+
+  '<button type="button" data-level="small">Small<small>Much smaller · PDF pages become pictures</small></button>'+
+  '<button type="button" data-level="smallest">Smallest<small>For strict size limits · softest quality</small></button>';
+ box.appendChild(levels);
+ var opts=document.createElement("div");opts.className="combine-opts";
+ opts.innerHTML=
+  '<label>Image output format<select class="field" id="compressFormat">'+
+   '<option value="jpg">JPG — smallest for photos (recommended)</option>'+
+   '<option value="webp">WebP — small, keeps transparency</option>'+
+   '<option value="png">PNG — keeps transparency, often larger</option></select></label>'+
+  '<p class="note" style="align-self:end;margin:0">Format applies to images only. PDFs always download as PDF.</p>';
+ box.appendChild(opts);
+ var warn=document.createElement("p");warn.className="compress-warn";warn.id="compressWarn";warn.hidden=true;
+ box.appendChild(warn);
+ var note=document.createElement("p");note.className="note";note.id="compressNote";
+ box.appendChild(note);
+ var actions=document.createElement("div");actions.className="combine-actions";
+ var go=document.createElement("button");go.type="button";go.className="btn";go.id="compressGo";
+ go.textContent="Compress";
+ go.addEventListener("click",runCompress);
+ var zip=document.createElement("button");zip.type="button";zip.className="btn ghost";zip.id="compressZip";
+ zip.textContent="Download all as ZIP";
+ zip.addEventListener("click",downloadCompressZip);
+ var clear=document.createElement("button");clear.type="button";clear.className="btn ghost";clear.id="compressClear";
+ clear.textContent="Clear all";
+ clear.addEventListener("click",clearCompress);
+ actions.appendChild(go);actions.appendChild(zip);actions.appendChild(clear);
+ box.appendChild(actions);
+ var status=document.createElement("p");status.className="note combine-status";status.id="compressStatus";
+ status.setAttribute("role","status");status.setAttribute("aria-live","polite");box.appendChild(status);
+ var results=document.createElement("div");results.id="compressResults";box.appendChild(results);
+ var cross=document.createElement("p");cross.className="note";
+ cross.innerHTML="Want several files as <strong>one</strong> PDF instead? ";
+ var crossBtn=document.createElement("button");crossBtn.type="button";crossBtn.className="btn small ghost";
+ crossBtn.textContent="Combine into one PDF (with compression)";
+ crossBtn.addEventListener("click",function(){
+  if(compressQueue.length)seedCombine(compressQueue.map(function(e){return e.file}),true);
+  else showView("combine")});
+ cross.appendChild(crossBtn);box.appendChild(cross);
+ showSheet(box,"Compress size","PDF / image → smaller file for attaching",true);
+ Array.prototype.forEach.call($("compressLevels").children,function(b){
+  b.addEventListener("click",function(){
+   compressLevel=b.dataset.level;compressResults=[];compressStatus="";drawCompress()});
+ });
+ var fmtEl=$("compressFormat");fmtEl.value=compressFormat;
+ fmtEl.addEventListener("change",function(){
+  compressFormat=this.value;compressResults=[];compressStatus="";drawCompress()});
+ drawCompress();
+}
+function updateCompressNote(){
+ var note=$("compressNote"),warn=$("compressWarn");if(!note||!warn)return;
+ var hasPdf=compressQueue.some(function(e){return e.kind==="pdf"});
+ var hasImg=compressQueue.some(function(e){return e.kind==="image"});
+ var warnings=[];
+ if(hasPdf&&compressLevel!=="balanced")
+  warnings.push("Small / Smallest rebuilds PDF pages as compressed pictures, so selectable text and links in the PDF will be lost. Choose Balanced to keep the text.");
+ if(hasImg&&compressFormat==="jpg")
+  warnings.push("JPG has no transparency — transparent parts of an image become white. Choose WebP or PNG to keep transparency.");
+ if(compressQueue.some(function(e){return extOf(e.name)==="gif"}))
+  warnings.push("Animated GIFs compress to their first frame only.");
+ if(compressQueue.some(function(e){return extOf(e.name)==="svg"}))
+  warnings.push("SVG is a vector file — compressing turns it into a picture (JPG/WebP/PNG), so it will no longer scale perfectly.");
+ warn.hidden=!warnings.length;
+ warn.textContent=warnings.join(" ");
+ if(compressLevel==="balanced")
+  note.textContent="Balanced: images are resized (long side up to 2200 px) and re-encoded. PDFs are re-saved compactly with text and links kept — pictures already inside a PDF are not recompressed, so an already-optimized PDF may barely shrink. If the result is not smaller, Allora says so and offers your original instead.";
+ else if(compressLevel==="small")
+  note.textContent="Small: images are resized (long side up to 1600 px) and re-encoded at lower quality. PDF pages are rendered at 150 dpi as compressed pictures — usually much smaller, good for scanned documents and forms.";
+ else
+  note.textContent="Smallest: images are resized (long side up to 1100 px) at low quality and PDF pages are rendered at 110 dpi. Best when a form or email has a strict size limit; small text may look soft. HEIC/TIFF images and password-protected PDFs can't be compressed until converted/unlocked.";
+}
+function drawCompress(){
+ var list=$("compressList");if(!list)return;
+ var summary=$("compressSummary");
+ if(!compressQueue.length){
+  summary.textContent="Nothing attached yet — attach one PDF or one image to compress it.";
+ }else{
+  var total=compressQueue.reduce(function(a,e){return a+e.size},0);
+  summary.textContent=compressQueue.length+" file"+(compressQueue.length===1?"":"s")+" attached · "+fmtSize(total)+
+   " total. Pick a level, tap Compress, then compare before → after before downloading.";
+ }
+ list.innerHTML="";
+ compressQueue.forEach(function(entry,i){
+  inspectCompressPdf(entry);
+  var row=document.createElement("div");row.className="combine-row";
+  var order=document.createElement("span");order.className="order";order.textContent=i+1;row.appendChild(order);
+  if(entry.kind==="image"&&entry.url){
+   var img=document.createElement("img");img.className="combine-thumb";img.src=entry.url;img.alt="";
+   row.appendChild(img);
+  }else{
+   var chip=document.createElement("span");chip.className="ext-chip";chip.textContent="PDF";row.appendChild(chip);
+  }
+  var grow=document.createElement("div");grow.className="grow";
+  var meta=entry.kind==="pdf"
+   ?("PDF · "+fmtSize(entry.size)+(entry.pages!=null?" · "+entry.pages+" page"+(entry.pages===1?"":"s"):entry.error?" · "+entry.error:" · counting pages…"))
+   :("Image · "+fmtSize(entry.size));
+  grow.innerHTML="<strong>"+esc(entry.name)+"</strong><small>"+esc(meta)+"</small>";
+  row.appendChild(grow);
+  var btn=document.createElement("button");btn.type="button";btn.className="icon-btn";
+  btn.textContent="✕";btn.title="Remove — "+entry.name;
+  btn.setAttribute("aria-label","Remove "+entry.name);
+  btn.disabled=compressBusy;
+  btn.addEventListener("click",function(){removeCompress(entry.id)});
+  row.appendChild(btn);
+  list.appendChild(row);
+ });
+ var levels=$("compressLevels");
+ if(levels)Array.prototype.forEach.call(levels.children,function(b){
+  b.setAttribute("aria-pressed",b.dataset.level===compressLevel?"true":"false");
+  b.disabled=compressBusy;
+ });
+ var go=$("compressGo");if(go){go.disabled=compressBusy||!compressQueue.length;
+  go.textContent=compressBusy?"Compressing…":"Compress"}
+ var okResults=compressResults.filter(function(r){return !r.error});
+ var zip=$("compressZip");if(zip)zip.hidden=okResults.length<2;
+ if(zip)zip.disabled=compressBusy;
+ var clear=$("compressClear");if(clear)clear.disabled=compressBusy||!compressQueue.length;
+ var attach=$("compressAttach");if(attach)attach.disabled=compressBusy;
+ var status=$("compressStatus");if(status)status.textContent=compressStatus;
+ updateCompressNote();
+ drawCompressResults();
+}
+function drawCompressResults(){
+ var host=$("compressResults");if(!host)return;
+ host.innerHTML="";
+ compressResults.forEach(function(r){
+  var card=document.createElement("div");card.className="compress-result";
+  if(r.error){
+   card.innerHTML="<strong>"+esc(r.entry.name)+"</strong>"+
+    '<p class="note" style="margin:6px 0 0">'+esc(r.error)+"</p>";
+   host.appendChild(card);return;
+  }
+  var smaller=r.after<r.before;
+  var badge=smaller
+   ?'<span class="saved-badge">'+esc(savedText(r.before,r.after))+" · saved "+esc(fmtSize(r.before-r.after))+"</span>"
+   :'<span class="saved-badge larger">not smaller — '+esc(savedText(r.before,r.after))+"</span>";
+  card.innerHTML="<strong>"+esc(r.name)+"</strong>"+badge+
+   '<p class="compress-sizes">'+esc(fmtSize(r.before))+' <span class="arrow">→</span> '+esc(fmtSize(r.after))+"</p>"+
+   '<p class="note" style="margin:2px 0 12px">'+esc(r.note)+
+   (smaller?"":" This file was already well compressed — downloading the original is the better choice.")+"</p>";
+  var row=document.createElement("div");row.className="row";
+  var dl=document.createElement("button");dl.type="button";
+  dl.className="btn small"+(smaller?"":" ghost");
+  dl.textContent="Download compressed ("+fmtSize(r.after)+")";
+  dl.addEventListener("click",function(){download(r.blob,r.name)});
+  var orig=document.createElement("button");orig.type="button";
+  orig.className="btn small"+(smaller?" ghost":"");
+  orig.textContent="Download original ("+fmtSize(r.before)+")";
+  orig.addEventListener("click",function(){download(r.entry.file,r.entry.name)});
+  row.appendChild(dl);row.appendChild(orig);
+  if(r.entry.kind==="pdf"){
+   var open=document.createElement("button");open.type="button";open.className="btn small ghost";
+   open.textContent="Open compressed in Allora";
+   open.addEventListener("click",function(){
+    openEntry(addOne(new File([r.blob],r.name,{type:"application/pdf"})))});
+   row.appendChild(open);
+  }
+  card.appendChild(row);
+  host.appendChild(card);
+ });
+}
+function setCompressStatus(msg){
+ compressStatus=msg;var el=$("compressStatus");if(el)el.textContent=msg;
+}
+function compressOne(entry){
+ var preset=COMPRESS_LEVELS[compressLevel]||COMPRESS_LEVELS.balanced;
+ if(entry.kind==="image"){
+  var type={jpg:"image/jpeg",webp:"image/webp",png:"image/png"}[compressFormat]||"image/jpeg";
+  return decodeImageToBlob(entry.file,preset.imgMax,preset.imgQ,type).then(function(im){
+   var ext=im.blob.type==="image/webp"?"webp":im.blob.type==="image/png"?"png":"jpg";
+   var note=im.origWidth+" × "+im.origHeight+" px → "+im.width+" × "+im.height+" px · "+ext.toUpperCase();
+   if(type==="image/webp"&&ext!=="webp")note+=" (this browser can't encode WebP, so "+ext.toUpperCase()+" was used)";
+   return{entry:entry,blob:im.blob,name:baseName(entry.name)+"-compressed."+ext,
+    before:entry.size,after:im.blob.size,note:note};
+  }).catch(function(){
+   throw new Error(entry.name+" couldn't be read as an image (HEIC/TIFF often can't). Convert it to JPG/PNG first.")});
+ }
+ if(preset.pdfMode==="optimize"){
+  return optimizePdfBlob(entry.file).then(function(out){
+   return{entry:entry,blob:out.blob,name:baseName(entry.name)+"-compressed.pdf",
+    before:entry.size,after:out.blob.size,
+    note:out.pages+" page"+(out.pages===1?"":"s")+" · re-saved compactly, selectable text and links kept."};
+  }).catch(function(){
+   throw new Error(entry.name+" couldn't be compressed — it may be password-protected or damaged.")});
+ }
+ return rasterPdfBlob(entry.file,preset,function(p,total){
+  setCompressStatus("Compressing "+entry.name+" — page "+p+" of "+total+"…");
+ }).then(function(out){
+  return{entry:entry,blob:out.blob,name:baseName(entry.name)+"-compressed.pdf",
+   before:entry.size,after:out.blob.size,
+   note:out.pages+" page"+(out.pages===1?"":"s")+" rebuilt as compressed pictures at "+preset.dpi+" dpi — selectable text and links are not kept in this mode."};
+ }).catch(function(err){
+  if(err&&/engine still loading/.test(err.message))throw err;
+  throw new Error(entry.name+" couldn't be compressed — it may be password-protected or damaged. Try Balanced, which keeps the original pages.")});
+}
+function runCompress(){
+ if(compressBusy||!compressQueue.length)return;
+ compressBusy=true;compressResults=[];drawCompress();
+ var queue=compressQueue.slice(),results=[],chain=Promise.resolve();
+ queue.forEach(function(entry,i){
+  chain=chain.then(function(){
+   setCompressStatus("Compressing "+(i+1)+" of "+queue.length+": "+entry.name+"…");
+   return compressOne(entry).then(function(r){results.push(r)},
+    function(err){results.push({entry:entry,error:err&&err.message?err.message:"Compression failed for this file."})});
+  });
+ });
+ chain.then(function(){
+  compressBusy=false;compressResults=results;
+  var ok=results.filter(function(r){return !r.error});
+  var before=ok.reduce(function(a,r){return a+r.before},0);
+  var after=ok.reduce(function(a,r){return a+r.after},0);
+  setCompressStatus(ok.length
+   ?"Done — "+fmtSize(before)+" → "+fmtSize(after)+" ("+savedText(before,after)+"). Download below, or change the level and compress again."
+   :"Compression failed — see the message below.");
+  drawCompress();
+  if(ok.length)toast("Compressed: "+fmtSize(before)+" → "+fmtSize(after)+".");
+ });
+}
+function downloadCompressZip(){
+ var ok=compressResults.filter(function(r){return !r.error});
+ if(ok.length<2||!window.JSZip){toast("Compress at least two files first, then download them as one ZIP.");return}
+ var zip=new JSZip(),seen={};
+ ok.forEach(function(r){
+  var name=r.name;
+  if(seen[name]){seen[name]++;name=baseName(r.name)+" ("+seen[name]+")."+extOf(r.name)}
+  else seen[name]=1;
+  zip.file(name,r.blob);
+ });
+ zip.generateAsync({type:"blob",compression:"STORE"}).then(function(blob){
+  download(blob,"Allora-compressed.zip");
+ }).catch(function(){toast("Could not build that ZIP — download the files one by one instead.")});
+}
+$("compressInput").addEventListener("change",function(){
+ addCompressFiles(this.files);drawCompress();
+});
+$("compressBtnSide").addEventListener("click",function(){showView("compress")});
 
 function viewScanner(){
  var box=document.createElement("div");
@@ -1499,7 +1968,7 @@ function runHealthChecks(){
  engine(!!window.mammoth,"Word (.docx) engine","Mammoth loaded — DOCX opens as an editable document.");
  engine(!!window.XLSX,"Spreadsheet engine","SheetJS loaded — XLS/XLSX/ODS/CSV open in the editable grid.");
  engine(!!window.JSZip,"Archive engine","JSZip loaded — ZIP, CBZ, EPUB, ODT and PPTX packages can be opened.");
- engine(!!window.PDFLib,"PDF tools engine","pdf-lib loaded — combine multiple PDFs/images into one PDF, merge, split, watermark, rotate-save and text→PDF are ready.");
+ engine(!!window.PDFLib,"PDF tools engine","pdf-lib loaded — combine multiple PDFs/images into one PDF (with compression), compress a single PDF/image, merge, split, watermark, rotate-save and text→PDF are ready.");
  engine(!!window.PptxGenJS,"Presentation export engine","PptxGenJS loaded — new slides can be downloaded as PPTX.");
  var fileOk=false;try{fileOk=!!(window.File&&window.Blob&&window.URL&&URL.createObjectURL&&File.prototype.arrayBuffer)}catch(e){}
  add(fileOk?"ok":"warn","Opening & downloading files",fileOk?"File picker, drag & drop and downloads are supported by this browser.":"This browser lacks modern file APIs — try Chrome, Edge, Safari or Firefox, updated.");
@@ -1568,8 +2037,8 @@ function viewSettings(){
  "<h2>Works now (Phase 1 — browser)</h2><ul>"+
  "<li><strong>View:</strong> PDF (thumbnails, search, zoom, rotate, double-page), DOCX, RTF, ODT text, XLS/XLSX/ODS/CSV/TSV, PPTX/PPSX slide text &amp; notes, code (16+ languages), Jupyter notebooks read-only, images, audio, video, ZIP listing/extraction, CBZ comics, EPUB chapters.</li>"+
  "<li><strong>Edit:</strong> documents (rich text), spreadsheets (cells + SUM/AVERAGE/COUNT/MIN/MAX/IF formulas, sort, filter, chart), code/text, new presentations.</li>"+
- "<li><strong>PDF tools:</strong> attach multiple PDFs/images and combine them into one downloadable PDF (reorder first), merge, extract/split pages, delete pages, rotate &amp; save, watermark, page→JPG, text extraction, sticky notes.</li>"+
- "<li><strong>Convert:</strong> multiple images→one PDF, multiple PDFs→one PDF, image formats, image→PDF, DOCX→TXT/HTML, CSV⇄XLSX, Markdown→HTML, text→PDF, JSON formatting.</li>"+
+ "<li><strong>PDF tools:</strong> attach multiple PDFs/images and combine them into one downloadable PDF (reorder first, compress if needed), compress a single PDF or image to a smaller size for attaching, merge, extract/split pages, delete pages, rotate &amp; save, watermark, page→JPG, text extraction, sticky notes.</li>"+
+ "<li><strong>Convert:</strong> multiple images→one PDF, multiple PDFs→one PDF, PDF/image compression, image formats, image→PDF, DOCX→TXT/HTML, CSV⇄XLSX, Markdown→HTML, text→PDF, JSON formatting.</li>"+
  "<li><strong>Eye comfort:</strong> MI dot-grid copy page, grain, 8 themes, brightness/warmth/contrast, font, spacing, ruler, focus, auto-scroll, read-aloud, progress.</li>"+
  "<li><strong>Study assistant:</strong> on-device extractive summary, outline, keywords, dates, quiz &amp; flashcards from the actual document text.</li></ul>"+
  "<h2>Needs a backend (later phases)</h2><ul>"+
@@ -1806,6 +2275,7 @@ function pdfToolsBar(name){
      toast("Note saved on this device.")});
   }],
   ["Attach more PDFs/images → one PDF…",function(){var af=activeFile();if(af)seedCombine([entryAsFile(af)],true);else showView("combine")}],
+  ["Compress this PDF… (smaller for attaching)",function(){var af=activeFile();if(af)seedCompress([entryAsFile(af)],true);else showView("compress")}],
   ["Merge with more PDFs… (select several)",function(){mergeMode=true;pickFile()}],
   ["Extract pages… (e.g. 1-3,5)",function(){showInlinePrompt("Extract / split pages","Pages, e.g. 1-3,5",function(v){if(v)pdfExtract(v)})}],
   ["Delete pages… (e.g. 2,4)",function(){showInlinePrompt("Delete pages","Pages to remove, e.g. 2,4",function(v){if(v)pdfDelete(v)})}],
@@ -2491,6 +2961,7 @@ function showImage(file){
   ["Download WebP",function(){convert("image/webp","webp")}],
   ["Save as PDF",function(){imageToPdf(img,file.name)}],
   ["Attach more images → one PDF",function(){seedCombine([file],true)}],
+  ["Compress this image…",function(){seedCompress([file],true)}],
   ["Download original",function(){download(file,file.name)}]
  ].forEach(function(pair){var b=document.createElement("button");b.type="button";b.className="btn small";
   b.textContent=pair[0];b.addEventListener("click",pair[1]);row.appendChild(b)});
